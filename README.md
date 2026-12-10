@@ -5,11 +5,13 @@
 **Masaüstünde duran, pastel renkli bir yapışkan not kâğıdı**
 *A pastel sticky note for your Windows desktop*
 
-<img src="docs/onizleme.png" width="300" alt="Yapışkan Not önizleme">
-
-## ⬇️ [Tek tıkla indir: YapiskanNot.rmskin](https://github.com/mehlikaceylinaydogan/yapiskan-not/raw/main/YapiskanNot.rmskin)
-
 </div>
+
+| 🪟 Windows | 🍎 Mac | 🐧 Linux |
+|:-:|:-:|:-:|
+| <img src="docs/onizleme.png" width="250" alt="Windows"> | <img src="mac-linux/onizleme-mac.png" width="250" alt="Mac"> | <img src="mac-linux/onizleme-linux.png" width="250" alt="Linux"> |
+| **[⬇️ YapiskanNot.rmskin](https://github.com/mehlikaceylinaydogan/yapiskan-not/raw/main/YapiskanNot.rmskin)** | **[Kurulum ↓](#-mace-kurulum)** | **[Kurulum ↓](#-linuxa-kurulum)** |
+
 
 ---
 
@@ -30,24 +32,32 @@ Aklına gelen küçük işi bir yere yazmak için not uygulaması açmak bile fa
 
 Kâğıda en fazla 12 not sığar; uzun notlar 3 satıra kadar kayar.
 
-## 🚀 Kurulum
+## 🪟 Windows'a kurulum
 
 1. Önce ücretsiz [Rainmeter](https://www.rainmeter.net/)'ı kur. **Launch Rainmeter on startup** işaretli kalsın.
 2. Yukarıdaki dosyayı indir, çift tıkla ve **Install**'a bas. Not kâğıdı masaüstünde belirir; tutup sürükleyerek taşıyabilirsin.
 
 > Enter'a basmadan kutunun dışına tıklarsan yazdığın eklenmez.
 
-## 🍎🐧 Mac ve Linux
+## 🍎 Mac'e kurulum
 
-Yapışkan Not Mac'te ve Linux'ta da çalışır, ek bir widget programı gerekmez. Görünüşü Windows'takiyle aynı, ekranda da aynı oranda yer kaplar. Notlar, renkler ve dil seçimi Windows'takiyle aynı.
+Ek bir widget programı gerekmez; Yapışkan Not kendi küçük uygulamasıyla masaüstünde durur, Windows'taki gibi görünür ve ekranda aynı oranda yer kaplar.
 
-<img src="mac-linux/onizleme-mac.png" width="420" alt="Mac'te Yapışkan Not">
+1. Bu depoyu indir: yeşil **Code** düğmesi › **Download ZIP**, sonra ZIP'e çift tıkla.
+2. **Terminal**'i aç (Spotlight'ta ⌘ Boşluk, "Terminal" yaz).
+3. `bash ` yaz (sonunda bir boşluk), Finder'dan **mac-linux/mac/kur.sh** dosyasını Terminal penceresine sürükle bırak, **Enter**'a bas.
+4. İlk seferde Mac "geliştirici araçları" kurmak isteyebilir: **Yükle**'ye bas, bitince 3. adımı tekrarla.
 
-**Mac:** Bu depoyu indir (yeşil **Code** › **Download ZIP**), ZIP'i aç. **Terminal**'de `bash ` yaz, **mac-linux/mac/kur.sh** dosyasını Terminal'e sürükle bırak, **Enter**'a bas.
+Menü çubuğunda 📝 simgesi çıkar: oradan açıp küçültebilir, "Bilgisayar açılınca başlasın"ı açıp kapatabilirsin. Uygulama senin Mac'inde derlendiği için "tanınmayan geliştirici" uyarısı çıkmaz. Kaldırmak için: `bash mac-linux/mac/kaldir.sh`
 
-**Linux:** Depoyu indir, klasörde terminal aç: `bash mac-linux/linux/kur.sh`. Gereken paketleri kendisi kurar (Ubuntu, Debian, Mint, Fedora, Arch, openSUSE).
+## 🐧 Linux'a kurulum
 
-Ayrıntılar ve kaldırma: [mac-linux/README.md](mac-linux/README.md)
+1. Depoyu indir ve aç (ya da `git clone`).
+2. Klasörde terminal aç: `bash mac-linux/linux/kur.sh`
+
+Gerekli paketleri kendisi kurar (Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch, openSUSE). Bilgisayar açılınca kendiliğinden gelir, uygulamalar menüsünde **Yapışkan Not** olarak durur. Kaldırmak için: `bash mac-linux/linux/kaldir.sh`
+
+Ayrıntılar: [mac-linux/README.md](mac-linux/README.md)
 
 ## 🔒 Notların nerede duruyor?
 
@@ -60,8 +70,13 @@ A pastel sticky note for Windows (Rainmeter). Tap to write, press Enter to add, 
 ## 📁 İçindekiler
 
 - `YapiskanNot.rmskin`: kurulum dosyası
-- `rainmeter/YapiskanNot/`: skin'in kendisi
+- 🪟 `rainmeter/YapiskanNot/`: skin'in kendisi
 - `tools/`: skin'i üreten betik (`build.py`), Lua kodu ve önizleme çizimi
+- `mac-linux/`: Mac ve Linux sürümü
+  - `mac/`: Mac uygulaması (Swift) ve kurulum betiği
+  - `linux/`: Linux uygulaması (GTK) ve kurulum betiği
+  - `web/`: widget'ın arayüzü (iki platformda ortak)
+  - `test/`, `docs/mac-test/`: GitHub'ın Mac sunucusundaki otomatik deneme ve ekran görüntüleri
 
 ## Fontlar
 
