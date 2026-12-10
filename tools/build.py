@@ -46,7 +46,9 @@ STR = {
 for lang, li in (('tr', 0), ('en', 1)):
     w16(f'{base}/{R}/Dil-{lang}.inc', '[Variables]\n' + ''.join(f'T_{k}={v[li]}\n' for k, v in STR.items()))
 
-w16(f'{base}/{R}/Variables.inc', '[Variables]\nLang=tr\nCollapsed=0\n')
+w16(f'{base}/{R}/Variables.inc', '[Variables]\nLang=tr\nCollapsed=0\n'
+    # ç/ğ/ş gibi harfli Windows kullanıcı adlarında Lua dosya açamazsa kayıtlar burada durur, güncellemede korunur
+    + ''.join(f'KV_{SK}_{k}_txt=\n' for k in ('notlar', 'tema')))
 
 PAL = {
     'pembe': dict(Note='255,232,240', Tape='250,230,170', Line='244,205,221', Ink='90,42,62', HeadInk='58,16,39', Accent='185,85,127', Mute='160,113,134', Red='194,24,91', Soft='255,246,250', Fold='246,200,218'),
