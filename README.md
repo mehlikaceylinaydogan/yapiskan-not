@@ -37,6 +37,18 @@ Kâğıda en fazla 12 not sığar; uzun notlar 3 satıra kadar kayar.
 
 > Enter'a basmadan kutunun dışına tıklarsan yazdığın eklenmez.
 
+## 🍎🐧 Mac ve Linux
+
+Yapışkan Not Mac'te ve Linux'ta da çalışır, ek bir widget programı gerekmez. Görünüşü Windows'takiyle aynı, ekranda da aynı oranda yer kaplar. Notlar, renkler ve dil seçimi Windows'takiyle aynı.
+
+<img src="mac-linux/onizleme-mac.png" width="420" alt="Mac'te Yapışkan Not">
+
+**Mac:** Bu depoyu indir (yeşil **Code** › **Download ZIP**), ZIP'i aç. **Terminal**'de `bash ` yaz, **mac-linux/mac/kur.sh** dosyasını Terminal'e sürükle bırak, **Enter**'a bas.
+
+**Linux:** Depoyu indir, klasörde terminal aç: `bash mac-linux/linux/kur.sh`. Gereken paketleri kendisi kurar (Ubuntu, Debian, Mint, Fedora, Arch, openSUSE).
+
+Ayrıntılar ve kaldırma: [mac-linux/README.md](mac-linux/README.md)
+
 ## 🔒 Notların nerede duruyor?
 
 Notların yalnızca senin bilgisayarında, Rainmeter'ın ayar klasöründe `YapiskanNot-notlar.txt` dosyasında durur (genelde `C:\Users\<sen>\AppData\Roaming\Rainmeter\`). Widget'ı güncellesen ya da yeniden kursan bile silinmez. Seçtiğin renk de hatırlanır.

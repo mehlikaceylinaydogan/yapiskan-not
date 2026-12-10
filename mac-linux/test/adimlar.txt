@@ -1,0 +1,10 @@
+bekle 10
+foto 1-acilis
+tikla 170 105
+yaz Fizik odevini bitir
+enter
+bekle 1
+yaz Market: sut, yumurta
+enter
+bekle 2
+foto 2-notlar

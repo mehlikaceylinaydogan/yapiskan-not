@@ -1,0 +1,38 @@
+{
+  "ad": "Yapışkan Not",
+  "kimlik": "io.github.mehlikaceylinaydogan.yapiskannot",
+  "uygAd": "YapiskanNot",
+  "linuxAd": "yapiskan-not",
+  "simge": "📝",
+  "linuxSimge": "accessories-text-editor",
+  "aciklama": "Masaustunde duran yapiskan not kagidi",
+  "httpOnek": [],
+  "acik": [
+    354,
+    330
+  ],
+  "kapali": [
+    354,
+    90
+  ],
+  "acikkenUstte": false,
+  "kaynakHtml": "yapiskan.html",
+  "ozellikler": [
+    "Masaüstünde pembe bir not kâğıdı. Yaz, **Enter**: not eklenir.",
+    "♡'ye dokun: bitti, üstü çizilir. Yazıya dokun: düzenle. ×'e iki kez dokun: sil.",
+    "Bitenleri tek seferde temizle, − ile sadece başlığa küçült.",
+    "5 kâğıt rengi, Türkçe / English. Notların yalnızca bu bilgisayarda durur."
+  ],
+  "test": [
+    "bekle 10",
+    "foto 1-acilis",
+    "tikla 170 105",
+    "yaz Fizik odevini bitir",
+    "enter",
+    "bekle 1",
+    "yaz Market: sut, yumurta",
+    "enter",
+    "bekle 2",
+    "foto 2-notlar"
+  ]
+}

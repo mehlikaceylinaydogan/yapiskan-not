@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yapışkan Not</title>
+<style>
+@font-face{font-family:'Nunito';src:url(fonts/Nunito-Bold.ttf) format('truetype');font-weight:400 700;font-style:normal}
+@font-face{font-family:'Nunito';src:url(fonts/Nunito-ExtraBold.ttf) format('truetype');font-weight:800;font-style:normal}
+@font-face{font-family:'Nunito';src:url(fonts/Nunito-Black.ttf) format('truetype');font-weight:900;font-style:normal}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/CormorantGaramond-BoldItalic.ttf) format('truetype');font-weight:400 700;font-style:italic}
+/* Olcek: widget tasarim boyutunda (--ww x --hh) cizilir, yerel kabuk --z ile ekrana gore kucultur.
+   (Yakinlastirma yerine transform: WebKit'in en kucuk yazi siniri devreye girmez, oranlar bozulmaz) */
+html.host{--z:1;--ww:440px;--hh:760px;overflow:hidden;height:100%;background:transparent!important}
+html.host body{position:absolute;top:0;right:0;left:auto;margin:0;width:var(--ww);height:var(--hh);transform:scale(var(--z));transform-origin:top right;overflow:visible;background:transparent!important}
+
+</style>
+<script>
+window.__uyg={"ad": "Yapışkan Not", "simge": "📝", "acik": [354, 330], "kapali": [354, 90]};
+/* Masaustu koprusu (Mac ve Linux). Widget'in HTML'i ile yerel kabuk (Swift / Python) arasinda.
+   window.masaustu: yer, http, ac, kopyala, bildir, kapat, platform.
+   eskiArayuz:true ise Claude masaustu uygulamasinin "desktop" arayuzunu da taklit eder
+   (Takvim ve Ders Defteri'nin Claude surumu hic degismeden calissin diye). */
+(() => {
+  const U = window.__uyg || {};
+  const plat = window.__platform || 'linux';
+  document.documentElement.classList.add('host', 'host-' + plat);
+  const post = m => window.webkit.messageHandlers.widget.postMessage(JSON.stringify(m));
+  let n = 0; const bekleyen = new Map();
+  window.__cevap = (id, ok, val) => {
+    const w = bekleyen.get(id); if (!w) return; bekleyen.delete(id);
+    ok ? w.res(val) : w.rej(new Error(String(val)));
+  };
+  const ask = (cmd, arg) => new Promise((res, rej) => { const id = ++n; bekleyen.set(id, { res, rej }); post({ id, cmd, arg }); });
+
+  const M = window.masaustu = {
+    platform: plat,
+    yer: (width, height, acik = true) => ask('place', { width, height, acik }),
+    http: url => ask('http', url),
+    ac: url => ask('open', url),
+    kopyala: t => ask('copy', String(t)),
+    bildir: t => ask('notify', String(t)),
+    kapat: () => ask('quit'),
+    surukle: (phase, dx, dy) => post({ cmd: 'drag', arg: { phase, dx, dy } })
+  };
+
+  // Panoya kopyalama
+  try { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => M.kopyala(t), readText: async () => '' } }); } catch (e) {}
+
+  // Baglantilar varsayilan tarayicida acilsin
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !/^https?:/i.test(a.href)) return;
+    e.preventDefault(); M.ac(a.href);
+  }, true);
+
+  // Surukleme: [data-surukle] ogeleri (ve eski arayuzde simge ile panel basligi) tutulup tasinir
+  const tutamak = t => t.closest('[data-surukle]') || (U.eskiArayuz && (t.closest('#mini') || (t.closest('.ph') && !t.closest('button,input,a'))));
+  let dr = null, moved = false;
+  document.addEventListener('mousedown', e => {
+    moved = false;
+    if (e.button !== 0 || !e.target.closest) return;
+    const h = tutamak(e.target); if (!h) return;
+    if (e.target.closest('button,input,textarea,a,select') && !e.target.closest('#mini')) return;
+    dr = { x: e.screenX, y: e.screenY };
+    if (h.tagName !== 'BUTTON') e.preventDefault();
+  }, true);
+  document.addEventListener('mousemove', e => {
+    if (!dr) return;
+    const dx = e.screenX - dr.x, dy = e.screenY - dr.y;
+    if (!moved && Math.hypot(dx, dy) < 4) return;
+    if (!moved) { moved = true; M.surukle('start'); if (plat === 'linux') { dr = null; return; } }
+    M.surukle('move', dx, dy);
+  }, true);
+  document.addEventListener('mouseup', () => { if (dr && moved) M.surukle('end'); dr = null; }, true);
+  document.addEventListener('click', e => {
+    if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; }
+  }, true);
+
+  if (!U.eskiArayuz) return;
+
+  /* ---------- Claude "desktop" arayuzu taklidi (Takvim / Ders Defteri) ---------- */
+  const emitter = () => { const h = {}; return { on(e, f) { (h[e] || (h[e] = [])).push(f); return this; }, emit(e, ...a) { (h[e] || []).forEach(f => f(...a)); } }; };
+  try { localStorage.setItem(U.modAnahtari || 'td-mode', 'window'); } catch (e) {}
+  const desk = {
+    os: { platform: async () => plat },
+    childProcess: {
+      spawn(cmd, args) {
+        const p = emitter(); p.stdout = emitter();
+        M.http(args[args.length - 1]).then(t => { p.stdout.emit('data', t); p.emit('close', 0); }, () => p.emit('close', 1));
+        return p;
+      }
+    },
+    permissions: {
+      state: async k => k ? (k === 'overlay' ? 'denied' : 'granted') : { overlay: 'denied', notifications: 'granted', 'full-access': 'granted' },
+      request: async list => Object.fromEntries(list.map(k => [k, k === 'overlay' ? 'denied' : 'granted'])),
+      manage: async () => {}
+    },
+    window: {
+      // Claude surumu buyuk/kucuk pencere ister; burada tasarim boyutlarina cevrilir
+      place: o => { const acik = o.width > 200, t = acik ? U.acik : U.kapali; return M.yer(t[0], t[1], acik); },
+      setOptions: async () => ({ applied: 'now' }),
+      getOptions: async () => ({ applied: {} }),
+      setIgnoreMouseEvents: async () => {}
+    },
+    notification: { show: o => M.bildir(o.body || '') }
+  };
+  window.claude = { use: async name => name === 'desktop' ? desk : null };
+  window.__acKapa = () => (document.body.classList.contains('open') ? document.getElementById('close') : document.getElementById('mini')).click();
+
+  // Panel acikken simgeye tiklamak paneli kapatsin (Windows'taki gibi)
+  document.addEventListener('click', e => {
+    if (e.target.closest && e.target.closest('#mini') && document.body.classList.contains('open')) {
+      e.preventDefault(); e.stopImmediatePropagation(); document.getElementById('close').click();
+    }
+  }, true);
+
+  // Ayarlar'a "Kapat" dugmesi, Mac'te Ctrl yerine Cmd
+  const duzenle = () => {
+    const pb = document.getElementById('pb'); if (!pb) return;
+    if (plat === 'darwin') {
+      const w = document.createTreeWalker(pb, NodeFilter.SHOW_TEXT);
+      for (let x; (x = w.nextNode());) if (x.nodeValue.includes('Ctrl+')) x.nodeValue = x.nodeValue.replace(/Ctrl\+/g, '⌘');
+    }
+    if (document.getElementById('back') && !document.getElementById('hostQuit')) {
+      const set = pb.querySelector('.set');
+      if (set) set.insertAdjacentHTML('beforeend', '<hr><div class="row"><button class="sm" id="hostQuit">' + (U.kapatYazisi || 'Kapat') + '</button><span class="st">' +
+        (plat === 'darwin' ? 'Menü çubuğundaki ' + (U.simge || '') + ' simgesinden de açıp kapatabilirsin.' : 'Uygulamalar menüsünden “' + U.ad + '” ile yeniden açarsın.') + '</span></div>');
+    }
+  };
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#hostQuit')) M.kapat(); });
+  document.addEventListener('DOMContentLoaded', () => new MutationObserver(duzenle).observe(document.body, { childList: true, subtree: true }));
+})();
+</script>
+<style>
+/* Yapışkan Not: Windows'taki Rainmeter sürümünün Mac/Linux karşılığı. Aynı kâğıt, aynı kurallar. */
+:root{--note:#ffe8f0;--tape:#fae6aa;--line:#f4cddd;--ink:#5a2a3e;--head:#3a1027;--acc:#b9557f;--mute:#a07186;--red:#c2185b;--soft:#fff6fa;--fold:#f6c8da;--script:'Cormorant Garamond',Georgia,serif}
+:root[data-tone=sari]{--note:#fff3ba;--tape:#f7c6d9;--line:#eedc94;--ink:#54421c;--head:#3c2c0a;--acc:#b0841e;--mute:#96825a;--red:#c84830;--soft:#fffae2;--fold:#f0da84}
+:root[data-tone=mavi]{--note:#deecfc;--tape:#fae6aa;--line:#c4d8f0;--ink:#283a58;--head:#162642;--acc:#4a78b2;--mute:#7084a0;--red:#c83e52;--soft:#f1f7ff;--fold:#bed6f4}
+:root[data-tone=yesil]{--note:#e0f4e4;--tape:#e0d0f4;--line:#c4e2cc;--ink:#2c4834;--head:#183020;--acc:#4a8c60;--mute:#709078;--red:#c44848;--soft:#f3fbf5;--fold:#c0e2ca}
+:root[data-tone=lila]{--note:#eee4fc;--tape:#c8e8d0;--line:#dacef0;--ink:#46305c;--head:#2e1a44;--acc:#805cb4;--mute:#8876a0;--red:#c4286e;--soft:#f9f5ff;--fold:#d6c6f4}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{color:var(--ink);font:15px/1.35 Nunito,"Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.note{position:absolute;top:18px;left:10px;right:12px;background:var(--note);box-shadow:4px 8px 16px rgba(90,42,62,.16);clip-path:polygon(0 0,100% 0,100% calc(100% - 36px),calc(100% - 36px) 100%,0 100%);padding:16px 16px 14px}
+.fold{position:absolute;right:12px;width:36px;height:36px;background:linear-gradient(135deg,var(--fold) 50%,transparent 50%);pointer-events:none;filter:drop-shadow(-2px -2px 2px rgba(90,42,62,.12))}
+.tape{position:absolute;top:6px;left:50%;width:84px;height:28px;margin-left:-42px;background:var(--tape);opacity:.85;transform:rotate(-4deg);z-index:2}
+.hd{display:flex;align-items:center;gap:10px;cursor:grab}
+.hd svg{width:28px;height:28px;flex:none}
+.hd b{font:italic 700 34px/1 var(--script);color:var(--head)}
+.hd span{font-weight:800;color:var(--mute);font-size:14px;flex:1;margin-top:8px}
+.hd button{width:34px;height:34px;border-radius:50%;background:var(--soft);border:2px solid var(--line);font-weight:900;font-size:18px;color:var(--acc);line-height:28px;flex:none}
+.body{margin-top:12px;border-top:2px dashed var(--line)}
+.min .body{display:none}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:28px minmax(0,1fr) 26px;gap:4px;align-items:start;border-bottom:1.5px solid var(--line);padding:8px 0}
+.hrt{font-size:19px;line-height:20px;color:var(--acc)}
+.tx{font-weight:700;font-size:15px;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:text}
+li.done .tx{text-decoration:line-through;color:var(--mute)}
+li input{width:100%;border:0;border-bottom:1.5px solid var(--acc);background:transparent;font-weight:700;font-size:15px;padding:0;outline:none;user-select:text;-webkit-user-select:text}
+.x{font-weight:900;color:var(--mute);font-size:16px;line-height:20px;border-radius:8px}
+.x.arm{background:var(--red);color:#fff;font-size:11px;padding:0 3px;width:auto}
+.add{width:100%;margin:12px 0 10px;border:2px solid var(--line);background:var(--soft);border-radius:22px;padding:8px 14px;font-weight:800;font-size:14px;outline:none;user-select:text;-webkit-user-select:text}
+.add::placeholder{color:var(--mute)}
+.add:focus{border-color:var(--acc)}
+.ft{display:flex;align-items:center;gap:8px;padding-right:22px}
+.sw{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(0,0,0,.06)}
+.sw.on{box-shadow:0 0 0 2px var(--ink)}
+.clr{margin-left:auto;font-weight:900;color:var(--acc);font-size:13.5px}
+.clr.arm{color:var(--red)}
+.lang{border:2px solid var(--line);border-radius:16px;padding:2px 10px;font-weight:900;color:var(--acc);background:var(--soft);font-size:13px}
+.msg{color:var(--red);font-weight:800;font-size:12.5px;margin-top:6px}
+.msg:empty{display:none}
+</style>
+</head>
+<body>
+<div class="tape" data-surukle></div>
+<section class="note" id="note">
+  <div class="hd" data-surukle><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="23" height="22" rx="3" style="fill:var(--fold)"/><rect x="2" y="4" width="23" height="22" rx="3" fill="#fff" opacity=".35"/><rect x="9" y="1" width="10" height="6" rx="1.5" style="fill:var(--tape)"/><path d="M7 12h13M7 16.5h13M7 21h8" style="stroke:var(--acc)" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg><b id="title">Notlarım</b><span id="count"></span><button id="mm" aria-label="Küçült">−</button></div>
+  <div class="body">
+    <ul id="list"></ul>
+    <input class="add" id="add" maxlength="200" autocomplete="off">
+    <div class="ft" id="ft"></div>
+    <div class="msg" id="msg"></div>
+  </div>
+</section>
+<div class="fold" id="fold"></div>
+<script>
+{
+const TONES=[['pembe','#f4a9c4'],['sari','#f3d061'],['mavi','#8fb8e6'],['yesil','#8fcb9c'],['lila','#b79ae0']];
+const T={tr:{Title:'Notlarım',Count:'{n} not',Empty:'boş',Add:'✎  Yazmak için dokun, Enter ile ekle',Full:'Kâğıt doldu. Birkaçını silince yer açılır.',DelArm:'Sil?',DelTip:'Sil (iki kez dokun)',DoneTip:'Bitti / bitmedi',
+  EditTip:'Düzenlemek için dokun. Yazıyı silip Enter: not kalkar.',Clear:'Bitenleri temizle',ClearArm:'Emin misin? Bir daha dokun',Collapse:'Küçült',Expand:'Aç',Lang:'TR',LangTip:'Dil: Türkçe / English',Quit:'Kapat'},
+ en:{Title:'My Notes',Count:'{n} to do',Empty:'empty',Add:'✎  Tap to write, press Enter to add',Full:'The note is full. Delete a few to make room.',DelArm:'Delete?',DelTip:'Delete (tap twice)',DoneTip:'Done / not done',
+  EditTip:'Tap to edit. Clear the text and press Enter to remove it.',Clear:'Clear done',ClearArm:'Sure? Tap again',Collapse:'Hide',Expand:'Open',Lang:'EN',LangTip:'Language: English / Türkçe',Quit:'Close'}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S;try{S=JSON.parse(localStorage.getItem('yn-veri'))}catch(e){}
+if(!S||!Array.isArray(S.n))S={lang:'tr',tone:'pembe',min:false,n:[]};
+const save=()=>{try{localStorage.setItem('yn-veri',JSON.stringify(S))}catch(e){}};
+const L=()=>T[S.lang]||T.tr;
+let arm=null,clrArm=false,edit=null,msg='',armT=null;
+function render(){
+  const Lx=L(),left=S.n.filter(x=>!x.d).length;
+  document.documentElement.dataset.tone=S.tone;document.documentElement.lang=S.lang;
+  document.body.classList.toggle('min',S.min);
+  $('title').textContent=Lx.Title;
+  $('count').textContent=S.n.length?Lx.Count.replace('{n}',left):Lx.Empty;
+  $('mm').textContent=S.min?'+':'−';$('mm').title=S.min?Lx.Expand:Lx.Collapse;
+  $('list').innerHTML=S.n.map((x,i)=>`<li class="${x.d?'done':''}"><button class="hrt" data-h="${i}" title="${esc(Lx.DoneTip)}">${x.d?'♥':'♡'}</button>${edit===i?`<input id="ed" value="${esc(x.t)}" maxlength="200">`:`<div class="tx" data-e="${i}" title="${esc(Lx.EditTip)}">${esc(x.t)}</div>`}<button class="x${arm===i?' arm':''}" data-x="${i}" title="${esc(Lx.DelTip)}">${arm===i?esc(Lx.DelArm):'×'}</button></li>`).join('');
+  $('add').placeholder=Lx.Add;
+  $('ft').innerHTML=TONES.map(([n,c])=>`<button class="sw${S.tone===n?' on':''}" data-tone="${n}" style="background:${c}" aria-label="${n}"></button>`).join('')+
+    (S.n.some(x=>x.d)?`<button class="clr${clrArm?' arm':''}" id="clr">${esc(clrArm?Lx.ClearArm:Lx.Clear)}</button>`:'<span class="clr"></span>')+`<button class="lang" id="lang" title="${esc(Lx.LangTip)}">${Lx.Lang}</button>`;
+  $('msg').textContent=msg;
+  if(edit!==null&&$('ed')){const e=$('ed');e.focus();e.setSelectionRange(e.value.length,e.value.length)}
+  fit();
+}
+let lastH=0;
+function fit(){
+  if(!window.masaustu)return;
+  const n=$('note'),h=Math.ceil(n.offsetTop+n.offsetHeight+14);
+  $('fold').style.top=(n.offsetTop+n.offsetHeight-36)+'px';
+  if(h===lastH)return;lastH=h;masaustu.yer(354,h,true);
+}
+function disarm(){clearTimeout(armT);armT=setTimeout(()=>{arm=null;clrArm=false;render()},5000)}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,[data-e]');if(!el)return;const d=el.dataset;
+  if(el.id!=='clr')clrArm=false;
+  if(d.x===undefined)arm=null;
+  if(el.id==='mm'){S.min=!S.min;edit=null;save();render();return}
+  if(d.h!==undefined){const x=S.n[+d.h];x.d=!x.d;save();render();return}
+  if(d.e!==undefined){edit=+d.e;render();return}
+  if(d.x!==undefined){const i=+d.x;if(arm===i){S.n.splice(i,1);arm=null;edit=null;save()}else{arm=i;disarm()}render();return}
+  if(el.id==='clr'){if(clrArm){S.n=S.n.filter(x=>!x.d);clrArm=false;save()}else{clrArm=true;disarm()}render();return}
+  if(d.tone){S.tone=d.tone;save();render();return}
+  if(el.id==='lang'){S.lang=S.lang==='tr'?'en':'tr';save();render();return}
+});
+document.addEventListener('keydown',e=>{
+  const t=e.target;
+  if(e.key==='Escape'&&edit!==null){edit=null;render();return}
+  if(e.key!=='Enter')return;
+  if(t.id==='add'){const v=t.value.trim();if(!v)return;if(S.n.length>=12){msg=L().Full;render();return}msg='';S.n.push({t:v,d:false});t.value='';save();render();$('add').focus();return}
+  if(t.id==='ed'){const v=t.value.trim();if(v)S.n[edit].t=v;else S.n.splice(edit,1);edit=null;msg='';save();render()}
+});
+// Enter'a basmadan disari tiklarsan duzenleme birakilir (Windows'taki gibi)
+document.addEventListener('focusout',e=>{if(e.target.id==='ed')setTimeout(()=>{if(edit!==null&&document.activeElement?.id!=='ed'){edit=null;render()}},150)});
+window.__acKapa=()=>{S.min=!S.min;save();render()};
+render();
+if(window.ResizeObserver)new ResizeObserver(()=>fit()).observe($('note'));
+if(document.fonts)document.fonts.ready.then(()=>{lastH=0;fit()});
+}
+</script>
+</body>
+</html>
