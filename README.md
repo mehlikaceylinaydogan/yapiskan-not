@@ -59,6 +59,10 @@ Gerekli paketleri kendisi kurar (Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch, op
 
 Ayrıntılar: [mac-linux/README.md](mac-linux/README.md)
 
+## 📱 Tablet ve telefon (Android, Samsung, iPad)
+
+Rainmeter yalnızca Windows'ta çalıştığı için `.rmskin` tablete kurulmaz. Yapışkan Not için tablette çalışan bir sürüm **henüz yok**. İleride web sürümü eklenmesi planlanıyor.
+
 ## 🔒 Notların nerede duruyor?
 
 Notların yalnızca senin bilgisayarında, Rainmeter'ın ayar klasöründe `YapiskanNot-notlar.txt` dosyasında durur (genelde `C:\Users\<sen>\AppData\Roaming\Rainmeter\`). Widget'ı güncellesen ya da yeniden kursan bile silinmez. Seçtiğin renk de hatırlanır.
