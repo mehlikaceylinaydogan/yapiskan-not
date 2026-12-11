@@ -1,3 +1,4 @@
+import re
 # Yapiskan Not paletleri (tasarim x mod x renk): (stil, mod, ton) -> degiskenler. Hem web hem Rainmeter bundan uretilir.
 KEYS=['Note','Tape','Line','Ink','HeadInk','Accent','Mute','Red','Soft','Fold']
 TONES=['pembe','sari','mavi','yesil','lila']
@@ -47,6 +48,9 @@ STYLE_VARS={
  'sade':dict(FontHead='Space Grotesk',HeadStyle='Normal',HeadSize='14',FontBody='Space Grotesk',FontMono='JetBrains Mono',Case='Upper',W7='500',W8='600',W9='600',
              FoldA='0',TapeA='0',FrameA='0',LangR='5',BtnR='6',BoxR='6',Cut='0',Dash='1,0',TitleX='50',IconHide='0',SwR='5',PathA='0',RectA='255',HeadA='255'),
 }
+# Kose ve dugme sekilleri her tasarimda ayni (Pastel'deki gibi yuvarlak); Sade yalnizca renk ve yaziyi degistirir
+for _k in [k for k in STYLE_VARS['pastel'] if re.fullmatch(r'[A-Z][A-Za-z]*R2?', k) and k in STYLE_VARS['sade']]:
+    STYLE_VARS['sade'][_k] = STYLE_VARS['pastel'][_k]
 def tema_vars(style,mode,tone):
     v=dict(Theme=tone,Style=style,Mode=mode,ImgSfx='' if tone=='pembe' else '-'+tone)
     v.update(STYLE_VARS[style])
