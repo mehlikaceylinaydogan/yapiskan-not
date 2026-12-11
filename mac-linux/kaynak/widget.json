@@ -21,7 +21,8 @@
     "Masaüstünde pembe bir not kâğıdı. Yaz, **Enter**: not eklenir.",
     "♡'ye dokun: bitti, üstü çizilir. Yazıya dokun: düzenle. ×'e iki kez dokun: sil.",
     "Bitenleri tek seferde temizle, − ile sadece başlığa küçült.",
-    "5 kâğıt rengi, Türkçe / English. Notların yalnızca bu bilgisayarda durur."
+    "5 kâğıt rengi, Türkçe / English. Notların yalnızca bu bilgisayarda durur.",
+    "İki tasarım: **Pastel** (süslü, el yazısı başlıklı) ya da **Sade** (antrasit zemin, tek canlı vurgu rengi). İkisinde de **Açık / Koyu** mod. Ayarlardan seçilir; notların ve ayarların aynen kalır."
   ],
   "test": [
     "bekle 10",
