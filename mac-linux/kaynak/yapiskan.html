@@ -6,14 +6,31 @@
 <title>Yapışkan Not</title>
 <style>
 /* Yapışkan Not: Windows'taki Rainmeter sürümünün Mac/Linux karşılığı. Aynı kâğıt, aynı kurallar. */
-:root{--note:#ffe8f0;--tape:#fae6aa;--line:#f4cddd;--ink:#5a2a3e;--head:#3a1027;--acc:#b9557f;--mute:#a07186;--red:#c2185b;--soft:#fff6fa;--fold:#f6c8da;--script:'Cormorant Garamond',Georgia,serif}
-:root[data-tone=sari]{--note:#fff3ba;--tape:#f7c6d9;--line:#eedc94;--ink:#54421c;--head:#3c2c0a;--acc:#b0841e;--mute:#96825a;--red:#c84830;--soft:#fffae2;--fold:#f0da84}
-:root[data-tone=mavi]{--note:#deecfc;--tape:#fae6aa;--line:#c4d8f0;--ink:#283a58;--head:#162642;--acc:#4a78b2;--mute:#7084a0;--red:#c83e52;--soft:#f1f7ff;--fold:#bed6f4}
-:root[data-tone=yesil]{--note:#e0f4e4;--tape:#e0d0f4;--line:#c4e2cc;--ink:#2c4834;--head:#183020;--acc:#4a8c60;--mute:#709078;--red:#c44848;--soft:#f3fbf5;--fold:#c0e2ca}
-:root[data-tone=lila]{--note:#eee4fc;--tape:#c8e8d0;--line:#dacef0;--ink:#46305c;--head:#2e1a44;--acc:#805cb4;--mute:#8876a0;--red:#c4286e;--soft:#f9f5ff;--fold:#d6c6f4}
+:root{--script:'Cormorant Garamond',Georgia,serif;--sans:Nunito,"Segoe UI",system-ui,sans-serif}
+:root[data-style=pastel][data-mode=acik][data-tone=pembe],:root:not([data-style]):not([data-mode])[data-tone=pembe]{--note:#ffe8f0;--tape:#fae6aa;--line:#f4cddd;--ink:#5a2a3e;--head:#3a1027;--acc:#b9557f;--mute:#a07186;--red:#c2185b;--soft:#fff6fa;--fold:#f6c8da}
+:root[data-style=pastel][data-mode=acik][data-tone=sari],:root:not([data-style]):not([data-mode])[data-tone=sari]{--note:#fff3ba;--tape:#f7c6d9;--line:#eedc94;--ink:#54421c;--head:#3c2c0a;--acc:#b0841e;--mute:#96825a;--red:#c84830;--soft:#fffae2;--fold:#f0da84}
+:root[data-style=pastel][data-mode=acik][data-tone=mavi],:root:not([data-style]):not([data-mode])[data-tone=mavi]{--note:#deecfc;--tape:#fae6aa;--line:#c4d8f0;--ink:#283a58;--head:#162642;--acc:#4a78b2;--mute:#7084a0;--red:#c83e52;--soft:#f1f7ff;--fold:#bed6f4}
+:root[data-style=pastel][data-mode=acik][data-tone=yesil],:root:not([data-style]):not([data-mode])[data-tone=yesil]{--note:#e0f4e4;--tape:#e0d0f4;--line:#c4e2cc;--ink:#2c4834;--head:#183020;--acc:#4a8c60;--mute:#709078;--red:#c44848;--soft:#f3fbf5;--fold:#c0e2ca}
+:root[data-style=pastel][data-mode=acik][data-tone=lila],:root:not([data-style]):not([data-mode])[data-tone=lila]{--note:#eee4fc;--tape:#c8e8d0;--line:#dacef0;--ink:#46305c;--head:#2e1a44;--acc:#805cb4;--mute:#8876a0;--red:#c4286e;--soft:#f9f5ff;--fold:#d6c6f4}
+:root[data-style=pastel][data-mode=koyu][data-tone=pembe]{--note:#3a2431;--tape:#8c7a52;--line:#5a3a4a;--ink:#f5dce7;--head:#fff0f6;--acc:#f29bc0;--mute:#bf91a6;--red:#ff7fae;--soft:#2c1b25;--fold:#5e3b4c}
+:root[data-style=pastel][data-mode=koyu][data-tone=sari]{--note:#3a321c;--tape:#8a5e70;--line:#5a4c28;--ink:#f4e8c2;--head:#fff8e0;--acc:#ecc55c;--mute:#b8a476;--red:#ff8a6a;--soft:#2c2614;--fold:#5e5028}
+:root[data-style=pastel][data-mode=koyu][data-tone=mavi]{--note:#1e2b3f;--tape:#8c7a52;--line:#34475f;--ink:#dbe7f7;--head:#f0f6ff;--acc:#8eb7ec;--mute:#8a9bb5;--red:#ff7f92;--soft:#162030;--fold:#354c6a}
+:root[data-style=pastel][data-mode=koyu][data-tone=yesil]{--note:#1f3229;--tape:#6e5f8a;--line:#365243;--ink:#d8efdf;--head:#eefaf2;--acc:#86cc9c;--mute:#88a492;--red:#ff8a8a;--soft:#172820;--fold:#36573f}
+:root[data-style=pastel][data-mode=koyu][data-tone=lila]{--note:#2d2440;--tape:#5f8068;--line:#4a3b62;--ink:#e7dcfa;--head:#f7f2ff;--acc:#b99aec;--mute:#9d8fb6;--red:#ff7fb8;--soft:#221b33;--fold:#4c3c6a}
+:root[data-style=sade][data-mode=acik][data-tone=pembe]{--note:#f4f5f7;--tape:#d5d9df;--line:#dfe3e8;--ink:#2b3038;--head:#12161c;--acc:#3f4a5a;--mute:#868e9a;--red:#b42318;--soft:#ffffff;--fold:#dde1e6}
+:root[data-style=sade][data-mode=acik][data-tone=sari]{--note:#edf1f6;--tape:#d5d9df;--line:#d4dce7;--ink:#1f2d3d;--head:#0f1b2a;--acc:#2f4a6d;--mute:#7a8798;--red:#b42318;--soft:#f9fbfd;--fold:#ccd6e3}
+:root[data-style=sade][data-mode=acik][data-tone=mavi]{--note:#e9f1f0;--tape:#d5d9df;--line:#cfe0de;--ink:#1e3432;--head:#0e2220;--acc:#2f6b66;--mute:#6f8a87;--red:#b42318;--soft:#f7fbfa;--fold:#c9dcda}
+:root[data-style=sade][data-mode=acik][data-tone=yesil]{--note:#efefe6;--tape:#d5d9df;--line:#dcdccb;--ink:#33352a;--head:#1e2017;--acc:#5f6440;--mute:#87896f;--red:#b42318;--soft:#fbfbf7;--fold:#d6d6c4}
+:root[data-style=sade][data-mode=acik][data-tone=lila]{--note:#f4ede8;--tape:#d5d9df;--line:#e5d8cf;--ink:#3a2c25;--head:#231812;--acc:#9a4f33;--mute:#8f7a6e;--red:#b42318;--soft:#fcf9f7;--fold:#e2d2c7}
+:root[data-style=sade][data-mode=koyu][data-tone=pembe]{--note:#23262b;--tape:#4a5059;--line:#363b43;--ink:#d9dde3;--head:#f2f4f7;--acc:#a9b3c1;--mute:#7f8793;--red:#f97066;--soft:#1b1d21;--fold:#2f343b}
+:root[data-style=sade][data-mode=koyu][data-tone=sari]{--note:#1e2430;--tape:#4a5059;--line:#323c4d;--ink:#d5deea;--head:#f0f4fa;--acc:#8fb0dc;--mute:#7b899d;--red:#f97066;--soft:#171c25;--fold:#2e3747}
+:root[data-style=sade][data-mode=koyu][data-tone=mavi]{--note:#1c2726;--tape:#4a5059;--line:#2f403e;--ink:#d3e3e1;--head:#eff7f6;--acc:#7cc0b8;--mute:#74908c;--red:#f97066;--soft:#151e1d;--fold:#2b3a38}
+:root[data-style=sade][data-mode=koyu][data-tone=yesil]{--note:#24251e;--tape:#4a5059;--line:#3b3c31;--ink:#dcddcc;--head:#f5f5ea;--acc:#b8bd8e;--mute:#8a8c74;--red:#f97066;--soft:#1c1d17;--fold:#35362c}
+:root[data-style=sade][data-mode=koyu][data-tone=lila]{--note:#29211d;--tape:#4a5059;--line:#43352e;--ink:#e8dbd3;--head:#f9f1ec;--acc:#e3987d;--mute:#9a857a;--red:#f97066;--soft:#201915;--fold:#3e312a}
+
 *{box-sizing:border-box}
 html,body{margin:0;background:transparent}
-body{color:var(--ink);font:15px/1.35 Nunito,"Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+body{color:var(--ink);font:15px/1.35 var(--sans);user-select:none;-webkit-user-select:none}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 .note{position:absolute;top:18px;left:10px;right:12px;background:var(--note);box-shadow:4px 8px 16px rgba(90,42,62,.16);clip-path:polygon(0 0,100% 0,100% calc(100% - 36px),calc(100% - 36px) 100%,0 100%);padding:16px 16px 14px}
@@ -43,6 +60,26 @@ li input{width:100%;border:0;border-bottom:1.5px solid var(--acc);background:tra
 .clr{margin-left:auto;font-weight:900;color:var(--acc);font-size:13.5px}
 .clr.arm{color:var(--red)}
 .lang{border:2px solid var(--line);border-radius:16px;padding:2px 10px;font-weight:900;color:var(--acc);background:var(--soft);font-size:13px}
+.hd .tg{width:30px;height:30px;font-size:15px;line-height:24px}
+/* ---- Sade tasarim: kagit bandi, katlanan kose, kalp yok; duz kenar, kare kutu ---- */
+:root[data-style=sade]{--sans:Inter,"Segoe UI",system-ui,sans-serif}
+[data-style=sade] .tape,[data-style=sade] .fold,[data-style=sade] .hd svg{display:none}
+[data-style=sade] .note{top:8px;clip-path:none;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.10);padding:14px 16px 14px}
+[data-style=sade] .hd b{font:600 21px/1 var(--sans);letter-spacing:-.2px}
+[data-style=sade] .hd span{font-weight:500;font-size:13px;margin-top:3px}
+[data-style=sade] .hd button{border-radius:8px;border-width:1px;font-weight:600}
+[data-style=sade] .body{border-top:1px solid var(--line)}
+[data-style=sade] li{border-bottom-width:1px;grid-template-columns:30px minmax(0,1fr) 26px}
+[data-style=sade] .hrt{width:17px;height:17px;margin-top:1px;border:1.5px solid var(--mute);border-radius:4px;font-size:12px;line-height:14px;font-weight:700;color:var(--soft);text-align:center}
+[data-style=sade] li.done .hrt{background:var(--acc);border-color:var(--acc)}
+[data-style=sade] .tx,[data-style=sade] li input{font-weight:500}
+[data-style=sade] .x{font-weight:500;font-size:18px}
+[data-style=sade] .add{border-radius:8px;border-width:1px;font-weight:500}
+[data-style=sade] .sw{border-radius:5px}
+[data-style=sade] .clr{font-weight:600}
+[data-style=sade] .lang{border-radius:8px;border-width:1px;font-weight:600}
+[data-mode=koyu] .note{box-shadow:0 8px 22px rgba(0,0,0,.45)}
+[data-mode=koyu] .sw{border-color:rgba(255,255,255,.15)}
 .msg{color:var(--red);font-weight:800;font-size:12.5px;margin-top:6px}
 .msg:empty{display:none}
 </style>
@@ -50,7 +87,7 @@ li input{width:100%;border:0;border-bottom:1.5px solid var(--acc);background:tra
 <body>
 <div class="tape" data-surukle></div>
 <section class="note" id="note">
-  <div class="hd" data-surukle><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="23" height="22" rx="3" style="fill:var(--fold)"/><rect x="2" y="4" width="23" height="22" rx="3" fill="#fff" opacity=".35"/><rect x="9" y="1" width="10" height="6" rx="1.5" style="fill:var(--tape)"/><path d="M7 12h13M7 16.5h13M7 21h8" style="stroke:var(--acc)" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg><b id="title">Notlarım</b><span id="count"></span><button id="mm" aria-label="Küçült">−</button></div>
+  <div class="hd" data-surukle><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="23" height="22" rx="3" style="fill:var(--fold)"/><rect x="2" y="4" width="23" height="22" rx="3" fill="#fff" opacity=".35"/><rect x="9" y="1" width="10" height="6" rx="1.5" style="fill:var(--tape)"/><path d="M7 12h13M7 16.5h13M7 21h8" style="stroke:var(--acc)" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg><b id="title">Notlarım</b><span id="count"></span><button class="tg" id="sty"></button><button class="tg" id="mode"></button><button id="mm" aria-label="Küçült">−</button></div>
   <div class="body">
     <ul id="list"></ul>
     <input class="add" id="add" maxlength="200" autocomplete="off">
@@ -61,28 +98,29 @@ li input{width:100%;border:0;border-bottom:1.5px solid var(--acc);background:tra
 <div class="fold" id="fold"></div>
 <script>
 {
-const TONES=[['pembe','#f4a9c4'],['sari','#f3d061'],['mavi','#8fb8e6'],['yesil','#8fcb9c'],['lila','#b79ae0']];
+const TONES=[['pembe','#f4a9c4','#5b6573'],['sari','#f3d061','#2f4a6d'],['mavi','#8fb8e6','#2f6b66'],['yesil','#8fcb9c','#6b7048'],['lila','#b79ae0','#a45a3c']];
 const T={tr:{Title:'Notlarım',Count:'{n} not',Empty:'boş',Add:'✎  Yazmak için dokun, Enter ile ekle',Full:'Kâğıt doldu. Birkaçını silince yer açılır.',DelArm:'Sil?',DelTip:'Sil (iki kez dokun)',DoneTip:'Bitti / bitmedi',
-  EditTip:'Düzenlemek için dokun. Yazıyı silip Enter: not kalkar.',Clear:'Bitenleri temizle',ClearArm:'Emin misin? Bir daha dokun',Collapse:'Küçült',Expand:'Aç',Lang:'TR',LangTip:'Dil: Türkçe / English',Quit:'Kapat'},
+  EditTip:'Düzenlemek için dokun. Yazıyı silip Enter: not kalkar.',Clear:'Bitenleri temizle',ClearArm:'Emin misin? Bir daha dokun',Collapse:'Küçült',Expand:'Aç',Lang:'TR',LangTip:'Dil: Türkçe / English',StyTip:'Tasarım: Pastel / Sade',ModeTip:'Açık / koyu görünüm',Quit:'Kapat'},
  en:{Title:'My Notes',Count:'{n} to do',Empty:'empty',Add:'✎  Tap to write, press Enter to add',Full:'The note is full. Delete a few to make room.',DelArm:'Delete?',DelTip:'Delete (tap twice)',DoneTip:'Done / not done',
-  EditTip:'Tap to edit. Clear the text and press Enter to remove it.',Clear:'Clear done',ClearArm:'Sure? Tap again',Collapse:'Hide',Expand:'Open',Lang:'EN',LangTip:'Language: English / Türkçe',Quit:'Close'}};
+  EditTip:'Tap to edit. Clear the text and press Enter to remove it.',Clear:'Clear done',ClearArm:'Sure? Tap again',Collapse:'Hide',Expand:'Open',Lang:'EN',LangTip:'Language: English / Türkçe',StyTip:'Style: Pastel / Minimal',ModeTip:'Light / dark mode',Quit:'Close'}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S;try{S=JSON.parse(localStorage.getItem('yn-veri'))}catch(e){}
 if(!S||!Array.isArray(S.n))S={lang:'tr',tone:'pembe',min:false,n:[]};
+if(S.style!=='sade')S.style='pastel';if(S.mode!=='koyu')S.mode='acik';
 const save=()=>{try{localStorage.setItem('yn-veri',JSON.stringify(S))}catch(e){}};
 const L=()=>T[S.lang]||T.tr;
 let arm=null,clrArm=false,edit=null,msg='',armT=null;
 function render(){
   const Lx=L(),left=S.n.filter(x=>!x.d).length;
-  document.documentElement.dataset.tone=S.tone;document.documentElement.lang=S.lang;
+  const R=document.documentElement,sade=S.style==='sade';R.dataset.tone=S.tone;R.dataset.style=S.style;R.dataset.mode=S.mode;document.documentElement.lang=S.lang;
   document.body.classList.toggle('min',S.min);
   $('title').textContent=Lx.Title;
   $('count').textContent=S.n.length?Lx.Count.replace('{n}',left):Lx.Empty;
-  $('mm').textContent=S.min?'+':'−';$('mm').title=S.min?Lx.Expand:Lx.Collapse;
-  $('list').innerHTML=S.n.map((x,i)=>`<li class="${x.d?'done':''}"><button class="hrt" data-h="${i}" title="${esc(Lx.DoneTip)}">${x.d?'♥':'♡'}</button>${edit===i?`<input id="ed" value="${esc(x.t)}" maxlength="200">`:`<div class="tx" data-e="${i}" title="${esc(Lx.EditTip)}">${esc(x.t)}</div>`}<button class="x${arm===i?' arm':''}" data-x="${i}" title="${esc(Lx.DelTip)}">${arm===i?esc(Lx.DelArm):'×'}</button></li>`).join('');
+  $('mm').textContent=S.min?'+':'−';$('sty').textContent=sade?'✿':'▢';$('sty').title=Lx.StyTip;$('mode').textContent=S.mode==='koyu'?'☀':'☾';$('mode').title=Lx.ModeTip;$('mm').title=S.min?Lx.Expand:Lx.Collapse;
+  $('list').innerHTML=S.n.map((x,i)=>`<li class="${x.d?'done':''}"><button class="hrt" data-h="${i}" title="${esc(Lx.DoneTip)}">${sade?(x.d?'✓':''):(x.d?'♥':'♡')}</button>${edit===i?`<input id="ed" value="${esc(x.t)}" maxlength="200">`:`<div class="tx" data-e="${i}" title="${esc(Lx.EditTip)}">${esc(x.t)}</div>`}<button class="x${arm===i?' arm':''}" data-x="${i}" title="${esc(Lx.DelTip)}">${arm===i?esc(Lx.DelArm):'×'}</button></li>`).join('');
   $('add').placeholder=Lx.Add;
-  $('ft').innerHTML=TONES.map(([n,c])=>`<button class="sw${S.tone===n?' on':''}" data-tone="${n}" style="background:${c}" aria-label="${n}"></button>`).join('')+
+  $('ft').innerHTML=TONES.map(([n,c,c2])=>`<button class="sw${S.tone===n?' on':''}" data-tone="${n}" style="background:${sade?c2:c}" aria-label="${n}"></button>`).join('')+
     (S.n.some(x=>x.d)?`<button class="clr${clrArm?' arm':''}" id="clr">${esc(clrArm?Lx.ClearArm:Lx.Clear)}</button>`:'<span class="clr"></span>')+`<button class="lang" id="lang" title="${esc(Lx.LangTip)}">${Lx.Lang}</button>`;
   $('msg').textContent=msg;
   if(edit!==null&&$('ed')){const e=$('ed');e.focus();e.setSelectionRange(e.value.length,e.value.length)}
@@ -95,11 +133,14 @@ function fit(){
   $('fold').style.top=(n.offsetTop+n.offsetHeight-36)+'px';
   if(h===lastH)return;lastH=h;masaustu.yer(354,h,true);
 }
+const sade0=()=>S.style==='sade';
 function disarm(){clearTimeout(armT);armT=setTimeout(()=>{arm=null;clrArm=false;render()},5000)}
 document.addEventListener('click',e=>{
   const el=e.target.closest('button,[data-e]');if(!el)return;const d=el.dataset;
   if(el.id!=='clr')clrArm=false;
   if(d.x===undefined)arm=null;
+  if(el.id==='sty'){S.style=sade0()?'pastel':'sade';save();render();return}
+  if(el.id==='mode'){S.mode=S.mode==='koyu'?'acik':'koyu';save();render();return}
   if(el.id==='mm'){S.min=!S.min;edit=null;save();render();return}
   if(d.h!==undefined){const x=S.n[+d.h];x.d=!x.d;save();render();return}
   if(d.e!==undefined){edit=+d.e;render();return}

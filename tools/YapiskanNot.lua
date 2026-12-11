@@ -7,15 +7,9 @@ local editIdx = 0          -- 0 = yeni not, >0 = o notu duzenle
 local status, statusAt = '', 0
 local clearArmed, clearAt = false, 0
 
-PALETTE_KEYS = {'Note','Tape','Line','Ink','HeadInk','Accent','Mute','Red','Soft','Fold'}
 THEMES = {'pembe','sari','mavi','yesil','lila'}
-PALETTES = {
-  pembe = {Note='255,232,240', Tape='250,230,170', Line='244,205,221', Ink='90,42,62', HeadInk='58,16,39', Accent='185,85,127', Mute='160,113,134', Red='194,24,91', Soft='255,246,250', Fold='246,200,218'},
-  sari  = {Note='255,243,186', Tape='247,198,217', Line='238,220,148', Ink='84,66,28', HeadInk='60,44,10', Accent='176,132,30', Mute='150,130,90', Red='200,72,48', Soft='255,250,226', Fold='240,218,132'},
-  mavi  = {Note='222,236,252', Tape='250,230,170', Line='196,216,240', Ink='40,58,88', HeadInk='22,38,66', Accent='74,120,178', Mute='112,132,160', Red='200,62,82', Soft='241,247,255', Fold='190,214,244'},
-  yesil = {Note='224,244,228', Tape='224,208,244', Line='196,226,204', Ink='44,72,52', HeadInk='24,48,32', Accent='74,140,96', Mute='112,144,120', Red='196,72,72', Soft='243,251,245', Fold='192,226,202'},
-  lila  = {Note='238,228,252', Tape='200,232,208', Line='218,204,240', Ink='70,48,92', HeadInk='46,26,68', Accent='128,92,180', Mute='136,118,160', Red='196,40,110', Soft='249,245,255', Fold='214,198,244'},
-}
+-- Tasarim (pastel / sade) x mod (acik / koyu) x renk: build.py bu tabloyu tools/tema.py'den doldurur
+-- @PALETTES@
 
 local function V(name) return SKIN:GetVariable(name) or '' end
 
@@ -120,25 +114,43 @@ local function saveNotes()
   f:close()
 end
 
--- ---------- colour ----------
+-- ---------- colour, design and dark mode ----------
+-- tema dosyasi: "renk|tasarim|mod" (eski kurulumlarda yalnizca "renk")
 local function themePath() return V('SETTINGSPATH') .. V('Sk') .. '-tema.txt' end
-local function writeTheme(name)
-  local p = PALETTES[name]
+local function cur()
+  local st = V('Style'); if st ~= 'sade' then st = 'pastel' end
+  local md = V('Mode'); if md ~= 'koyu' then md = 'acik' end
+  local th = V('Theme'); if th == '' then th = 'pembe' end
+  return th, st, md
+end
+local function writeTheme(th, st, md)
+  local p = PALETTES[st .. '/' .. md .. '/' .. th]
   if not p then return false end
   -- Rainmeter's own bang, not io.open: it writes on every Windows user name
   local inc = V('@') .. 'Tema.inc'
-  SKIN:Bang('!WriteKeyValue', 'Variables', 'Theme', name, inc)
-  SKIN:Bang('!WriteKeyValue', 'Variables', 'ImgSfx', name == 'pembe' and '' or ('-' .. name), inc)
-  for _, k in ipairs(PALETTE_KEYS) do SKIN:Bang('!WriteKeyValue', 'Variables', k, p[k], inc) end
+  for k, v in pairs(p) do SKIN:Bang('!WriteKeyValue', 'Variables', k, v, inc) end
   return true
+end
+local function applyTheme(th, st, md)
+  local f = io.open(themePath(), 'w')
+  if f then f:write(th .. '|' .. st .. '|' .. md .. '\n'); f:close() end
+  if writeTheme(th, st, md) then SKIN:Bang('!Refresh') end
 end
 
 function SetTheme(i)
-  local name = THEMES[i]
-  if not name or name == V('Theme') then return end
-  local f = io.open(themePath(), 'w')
-  if f then f:write(name .. '\n'); f:close() end
-  if writeTheme(name) then SKIN:Bang('!Refresh') end
+  local th, st, md = cur()
+  if not THEMES[i] or THEMES[i] == th then return end
+  applyTheme(THEMES[i], st, md)
+end
+
+function ToggleStyle()
+  local th, st, md = cur()
+  applyTheme(th, st == 'sade' and 'pastel' or 'sade', md)
+end
+
+function ToggleMode()
+  local th, st, md = cur()
+  applyTheme(th, st, md == 'koyu' and 'acik' or 'koyu')
 end
 
 -- ---------- start ----------
@@ -148,7 +160,12 @@ function Initialize()
   if f then
     local want = (f:read('*l') or ''):gsub('^\239\187\191', ''):gsub('%s', '')
     f:close()
-    if PALETTES[want] and want ~= V('Theme') and writeTheme(want) then
+    local th, st, md = want:match('^(%a+)|?(%a*)|?(%a*)$')
+    local cth, cst, cmd = cur()
+    th = th or cth
+    st = (st == 'sade') and 'sade' or 'pastel'
+    md = (md == 'koyu') and 'koyu' or 'acik'
+    if PALETTES[st .. '/' .. md .. '/' .. th] and (th ~= cth or st ~= cst or md ~= cmd) and writeTheme(th, st, md) then
       SKIN:Bang('!Refresh')
       return
     end
@@ -175,6 +192,7 @@ end
 local TOP = 66
 function Draw()
   local collapsed = V('Collapsed') == '1'
+  local sade = V('Style') == 'sade'
   local n = #notes
   local doneCount = 0
   for _, nt in ipairs(notes) do if nt.done then doneCount = doneCount + 1 end end
@@ -193,10 +211,18 @@ function Draw()
       SKIN:Bang('!HideMeterGroup', g)
     else
       set('N' .. i, nt.t)
-      set('H' .. i, nt.done and '♥' or '♡')
-      set('HC' .. i, nt.done and V('Accent') or V('Mute'))
+      if sade then
+        set('H' .. i, nt.done and '✓' or '')
+        set('HC' .. i, V('Soft'))
+        set('BF' .. i, nt.done and V('Accent') or '0,0,0,1')
+        set('BS' .. i, nt.done and V('Accent') or V('Mute'))
+      else
+        set('H' .. i, nt.done and '♥' or '♡')
+        set('HC' .. i, nt.done and V('Accent') or V('Mute'))
+        set('BF' .. i, '0,0,0,0'); set('BS' .. i, '0,0,0,0')
+      end
       set('TC' .. i, nt.done and V('Mute') or V('Ink'))
-      set('IS' .. i, nt.done and 'Strikethrough' or 'Weight | 700')
+      set('IS' .. i, nt.done and 'Strikethrough' or ('Weight | ' .. V('W7')))
       set('DX' .. i, armed == i and L('DelArm') or '×')
       set('DC' .. i, armed == i and V('Red') or V('Mute'))
       SKIN:Bang('!ShowMeterGroup', g)
@@ -228,6 +254,8 @@ function Draw()
     set('PanelH', y + 90)
   end
   for i, th in ipairs(THEMES) do set('Sw' .. i .. 'A', th == V('Theme') and '255' or '0') end
+  set('StyGlyph', sade and '✿' or '▢')
+  set('ModeGlyph', V('Mode') == 'koyu' and '☀' or '☾')
   SKIN:Bang('!UpdateMeter', '*')
   SKIN:Bang('!Redraw')
 end
