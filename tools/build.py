@@ -152,7 +152,7 @@ def btn(name, x, glyph, act_, tip, size=12):
         MouseLeaveAction=f'[!SetOption {name}Bg Shape "{shp.replace("{f}", "#Soft#")}"][!UpdateMeter {name}Bg][!Redraw]',
         LeftMouseUpAction=act(act_), ToolTipText=tip, DynamicVariables=1)
     sec(name, Meter='String', MeterStyle='StyTxt', X=x + 13, Y=37, StringAlign='CenterCenter', FontSize=size,
-        FontWeight='#W9#', FontColor='#Accent#', Text=glyph)
+        FontWeight='#W9#', FontColor='#Accent#', Text=glyph, **({} if name == 'MeterCol' else {'FontFace': 'Segoe UI Symbol'}))
 
 
 btn('MeterSty', W - 106, '#StyGlyph#', 'ToggleStyle()', '#T_StyTip#', 9)
