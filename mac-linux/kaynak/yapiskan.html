@@ -17,16 +17,6 @@
 :root[data-style=pastel][data-mode=koyu][data-tone=mavi]{--note:#1e2b3f;--tape:#8c7a52;--line:#34475f;--ink:#dbe7f7;--head:#f0f6ff;--acc:#8eb7ec;--mute:#8a9bb5;--red:#ff7f92;--soft:#162030;--fold:#354c6a}
 :root[data-style=pastel][data-mode=koyu][data-tone=yesil]{--note:#1f3229;--tape:#6e5f8a;--line:#365243;--ink:#d8efdf;--head:#eefaf2;--acc:#86cc9c;--mute:#88a492;--red:#ff8a8a;--soft:#172820;--fold:#36573f}
 :root[data-style=pastel][data-mode=koyu][data-tone=lila]{--note:#2d2440;--tape:#5f8068;--line:#4a3b62;--ink:#e7dcfa;--head:#f7f2ff;--acc:#b99aec;--mute:#9d8fb6;--red:#ff7fb8;--soft:#221b33;--fold:#4c3c6a}
-:root[data-style=sade][data-mode=acik][data-tone=pembe]{--note:#f4f5f7;--tape:#d5d9df;--line:#dfe3e8;--ink:#2b3038;--head:#12161c;--acc:#3f4a5a;--mute:#868e9a;--red:#b42318;--soft:#ffffff;--fold:#dde1e6}
-:root[data-style=sade][data-mode=acik][data-tone=sari]{--note:#edf1f6;--tape:#d5d9df;--line:#d4dce7;--ink:#1f2d3d;--head:#0f1b2a;--acc:#2f4a6d;--mute:#7a8798;--red:#b42318;--soft:#f9fbfd;--fold:#ccd6e3}
-:root[data-style=sade][data-mode=acik][data-tone=mavi]{--note:#e9f1f0;--tape:#d5d9df;--line:#cfe0de;--ink:#1e3432;--head:#0e2220;--acc:#2f6b66;--mute:#6f8a87;--red:#b42318;--soft:#f7fbfa;--fold:#c9dcda}
-:root[data-style=sade][data-mode=acik][data-tone=yesil]{--note:#efefe6;--tape:#d5d9df;--line:#dcdccb;--ink:#33352a;--head:#1e2017;--acc:#5f6440;--mute:#87896f;--red:#b42318;--soft:#fbfbf7;--fold:#d6d6c4}
-:root[data-style=sade][data-mode=acik][data-tone=lila]{--note:#f4ede8;--tape:#d5d9df;--line:#e5d8cf;--ink:#3a2c25;--head:#231812;--acc:#9a4f33;--mute:#8f7a6e;--red:#b42318;--soft:#fcf9f7;--fold:#e2d2c7}
-:root[data-style=sade][data-mode=koyu][data-tone=pembe]{--note:#23262b;--tape:#4a5059;--line:#363b43;--ink:#d9dde3;--head:#f2f4f7;--acc:#a9b3c1;--mute:#7f8793;--red:#f97066;--soft:#1b1d21;--fold:#2f343b}
-:root[data-style=sade][data-mode=koyu][data-tone=sari]{--note:#1e2430;--tape:#4a5059;--line:#323c4d;--ink:#d5deea;--head:#f0f4fa;--acc:#8fb0dc;--mute:#7b899d;--red:#f97066;--soft:#171c25;--fold:#2e3747}
-:root[data-style=sade][data-mode=koyu][data-tone=mavi]{--note:#1c2726;--tape:#4a5059;--line:#2f403e;--ink:#d3e3e1;--head:#eff7f6;--acc:#7cc0b8;--mute:#74908c;--red:#f97066;--soft:#151e1d;--fold:#2b3a38}
-:root[data-style=sade][data-mode=koyu][data-tone=yesil]{--note:#24251e;--tape:#4a5059;--line:#3b3c31;--ink:#dcddcc;--head:#f5f5ea;--acc:#b8bd8e;--mute:#8a8c74;--red:#f97066;--soft:#1c1d17;--fold:#35362c}
-:root[data-style=sade][data-mode=koyu][data-tone=lila]{--note:#29211d;--tape:#4a5059;--line:#43352e;--ink:#e8dbd3;--head:#f9f1ec;--acc:#e3987d;--mute:#9a857a;--red:#f97066;--soft:#201915;--fold:#3e312a}
 
 *{box-sizing:border-box}
 html,body{margin:0;background:transparent}
@@ -62,22 +52,40 @@ li input{width:100%;border:0;border-bottom:1.5px solid var(--acc);background:tra
 .lang{border:2px solid var(--line);border-radius:16px;padding:2px 10px;font-weight:900;color:var(--acc);background:var(--soft);font-size:13px}
 .hd .tg{width:30px;height:30px;font-size:15px;line-height:24px}
 /* ---- Sade tasarim: kagit bandi, katlanan kose, kalp yok; duz kenar, kare kutu ---- */
-:root[data-style=sade]{--sans:Inter,"Segoe UI",system-ui,sans-serif}
+/* Sade (Grafit): kagit bandi ve katlanan kose yok; antrasit baslik, tek canli vurgu rengi */
+:root[data-style=sade]{--sans:"Space Grotesk",Inter,"Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-style=sade][data-mode=koyu]{--note:#1c1e22;--soft:#23262b;--line:#2b2e34;--ink:#e7e6e1;--head:#f4f3ee;--mute:#7d8189;--red:#ff6b5e;--fold:#2b2e34;--tape:#2b2e34;--hbg:#141518;--hfg:#f4f3ee;--hline:#2b2e34;--onacc:#141518}
+:root[data-style=sade][data-mode=koyu][data-tone=pembe]{--fill:#c6ef4e;--acc:#c6ef4e;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c6ef4e%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=koyu][data-tone=sari]{--fill:#f5b83d;--acc:#f5b83d;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23f5b83d%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=koyu][data-tone=mavi]{--fill:#5ec8f2;--acc:#5ec8f2;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%235ec8f2%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=koyu][data-tone=yesil]{--fill:#5ee0a0;--acc:#5ee0a0;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%235ee0a0%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=koyu][data-tone=lila]{--fill:#b49cff;--acc:#b49cff;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23b49cff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik]{--note:#ffffff;--soft:#ebebe7;--line:#e2e2dd;--ink:#1d1f23;--head:#121316;--mute:#74777e;--red:#d6382b;--fold:#e2e2dd;--tape:#e2e2dd;--hbg:#18191c;--hfg:#f4f3ee;--hline:#18191c;--onacc:#141518}
+:root[data-style=sade][data-mode=acik][data-tone=pembe]{--fill:#c6ef4e;--acc:#4d6b00;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c6ef4e%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik][data-tone=sari]{--fill:#f5b83d;--acc:#8f6200;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23f5b83d%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik][data-tone=mavi]{--fill:#5ec8f2;--acc:#00709a;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%235ec8f2%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik][data-tone=yesil]{--fill:#5ee0a0;--acc:#0d7a4a;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%235ee0a0%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik][data-tone=lila]{--fill:#b49cff;--acc:#6a4fc9;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23b49cff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%205.5A1.5%201.5%200%200%201%206.5%204h11A1.5%201.5%200%200%201%2019%205.5V14l-6%206H6.5A1.5%201.5%200%200%201%205%2018.5z%27/%3E%3Cpath%20d%3D%27M19%2014h-4.5a1.5%201.5%200%200%200-1.5%201.5V20M8.5%209h7M8.5%2012.5h4%27/%3E%3C/svg%3E")}
 [data-style=sade] .tape,[data-style=sade] .fold,[data-style=sade] .hd svg{display:none}
-[data-style=sade] .note{top:8px;clip-path:none;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.10);padding:14px 16px 14px}
-[data-style=sade] .hd b{font:600 21px/1 var(--sans);letter-spacing:-.2px}
-[data-style=sade] .hd span{font-weight:500;font-size:13px;margin-top:3px}
-[data-style=sade] .hd button{border-radius:8px;border-width:1px;font-weight:600}
-[data-style=sade] .body{border-top:1px solid var(--line)}
-[data-style=sade] li{border-bottom-width:1px;grid-template-columns:30px minmax(0,1fr) 26px}
-[data-style=sade] .hrt{width:17px;height:17px;margin-top:1px;border:1.5px solid var(--mute);border-radius:4px;font-size:12px;line-height:14px;font-weight:700;color:var(--soft);text-align:center}
-[data-style=sade] li.done .hrt{background:var(--acc);border-color:var(--acc)}
+[data-style=sade] .note{top:8px;clip-path:none;border-radius:12px;border:1px solid var(--line);overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.28);padding:0 16px 14px}
+[data-mode=koyu][data-style=sade] .note{box-shadow:0 16px 40px rgba(0,0,0,.55)}
+[data-style=sade] .hd{margin:0 -16px;padding:12px 12px 12px 14px;background:var(--hbg);border-bottom:1px solid var(--hline)}
+[data-style=sade] .hd::before{content:'';width:28px;height:28px;border-radius:8px;flex:none;background:#26292e var(--hic) center/18px no-repeat}
+[data-style=sade] .hd b{font:600 19px/1 var(--sans);letter-spacing:-.2px;color:var(--hfg)}
+[data-style=sade] .hd span{font:500 10.5px var(--mono);letter-spacing:.4px;text-transform:uppercase;margin-top:3px;color:#8a8e96}
+[data-style=sade] .hd button{width:30px;height:30px;border-radius:8px;background:transparent;border:1px solid #3a3d44;font-weight:500;color:var(--hfg);line-height:26px;font-size:15px}
+[data-style=sade] .hd button:hover{background:#26292e}
+[data-style=sade] .body{margin-top:4px;border-top:0}
+[data-style=sade] li{border-bottom-width:1px;grid-template-columns:30px minmax(0,1fr) 26px;padding:10px 0}
+[data-style=sade] li:last-child{border-bottom:0}
+[data-style=sade] .hrt{width:18px;height:18px;margin-top:1px;border:1.5px solid var(--mute);border-radius:5px;font-size:12px;line-height:15px;font-weight:700;color:var(--onacc);text-align:center}
+[data-style=sade] li.done .hrt{background:var(--fill);border-color:var(--fill)}
 [data-style=sade] .tx,[data-style=sade] li input{font-weight:500}
-[data-style=sade] .x{font-weight:500;font-size:18px}
-[data-style=sade] .add{border-radius:8px;border-width:1px;font-weight:500}
-[data-style=sade] .sw{border-radius:5px}
-[data-style=sade] .clr{font-weight:600}
-[data-style=sade] .lang{border-radius:8px;border-width:1px;font-weight:600}
+[data-style=sade] .x{font-weight:400;font-size:18px}
+[data-style=sade] .add{border-radius:8px;border:1px solid var(--line);font-weight:500;background:var(--soft)}
+[data-style=sade] .sw{border-radius:7px}
+[data-style=sade] .clr{font-weight:500;font-family:var(--mono);font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+[data-style=sade] .lang{border-radius:7px;border-width:1px;font-weight:500;font-family:var(--mono);font-size:11px}
 [data-mode=koyu] .note{box-shadow:0 8px 22px rgba(0,0,0,.45)}
 [data-mode=koyu] .sw{border-color:rgba(255,255,255,.15)}
 .msg{color:var(--red);font-weight:800;font-size:12.5px;margin-top:6px}
@@ -98,7 +106,7 @@ li input{width:100%;border:0;border-bottom:1.5px solid var(--acc);background:tra
 <div class="fold" id="fold"></div>
 <script>
 {
-const TONES=[['pembe','#f4a9c4','#5b6573'],['sari','#f3d061','#2f4a6d'],['mavi','#8fb8e6','#2f6b66'],['yesil','#8fcb9c','#6b7048'],['lila','#b79ae0','#a45a3c']];
+const TONES=[['pembe','#f4a9c4','#c6ef4e'],['sari','#f3d061','#f5b83d'],['mavi','#8fb8e6','#5ec8f2'],['yesil','#8fcb9c','#5ee0a0'],['lila','#b79ae0','#b49cff']];
 const T={tr:{Title:'Notlarım',Count:'{n} not',Empty:'boş',Add:'✎  Yazmak için dokun, Enter ile ekle',Full:'Kâğıt doldu. Birkaçını silince yer açılır.',DelArm:'Sil?',DelTip:'Sil (iki kez dokun)',DoneTip:'Bitti / bitmedi',
   EditTip:'Düzenlemek için dokun. Yazıyı silip Enter: not kalkar.',Clear:'Bitenleri temizle',ClearArm:'Emin misin? Bir daha dokun',Collapse:'Küçült',Expand:'Aç',Lang:'TR',LangTip:'Dil: Türkçe / English',StyTip:'Tasarım: Pastel / Sade',ModeTip:'Açık / koyu görünüm',Quit:'Kapat'},
  en:{Title:'My Notes',Count:'{n} to do',Empty:'empty',Add:'✎  Tap to write, press Enter to add',Full:'The note is full. Delete a few to make room.',DelArm:'Delete?',DelTip:'Delete (tap twice)',DoneTip:'Done / not done',

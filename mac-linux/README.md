@@ -8,6 +8,7 @@ Windows'taki Yapışkan Not'nin Mac ve Linux sürümü. Ek bir widget programı 
 - ♡'ye dokun: bitti, üstü çizilir. Yazıya dokun: düzenle. ×'e iki kez dokun: sil.
 - Bitenleri tek seferde temizle, − ile sadece başlığa küçült.
 - 5 kâğıt rengi, Türkçe / English. Notların yalnızca bu bilgisayarda durur.
+- İki tasarım: **Pastel** (süslü, el yazısı başlıklı) ya da **Sade** (antrasit zemin, tek canlı vurgu rengi). İkisinde de **Açık / Koyu** mod. Ayarlardan seçilir; notların ve ayarların aynen kalır.
 
 ## 🍎 Mac'e kurulum (2 dakika)
 

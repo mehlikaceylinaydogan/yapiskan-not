@@ -213,9 +213,9 @@ function Draw()
       set('N' .. i, nt.t)
       if sade then
         set('H' .. i, nt.done and '✓' or '')
-        set('HC' .. i, V('Soft'))
-        set('BF' .. i, nt.done and V('Accent') or '0,0,0,1')
-        set('BS' .. i, nt.done and V('Accent') or V('Mute'))
+        set('HC' .. i, V('OnAcc'))
+        set('BF' .. i, nt.done and V('Fill') or '0,0,0,1')
+        set('BS' .. i, nt.done and V('Fill') or V('Mute'))
       else
         set('H' .. i, nt.done and '♥' or '♡')
         set('HC' .. i, nt.done and V('Accent') or V('Mute'))

@@ -3,6 +3,7 @@
 import os, shutil, zipfile, struct, io, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tema
+from rozet import rozet
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -89,6 +90,9 @@ def icon(theme):
 for th in THEMES:
     sfx = '' if th == 'pembe' else '-' + th
     icon(th).save(f'{base}/{R}/Images/not{sfx}.png')
+    # sade (Grafit) baslik rozeti
+    for md in ('acik', 'koyu'):
+        rozet('not', tema.FILL[th], 26).save(f'{base}/{R}/Images/not-sade-{md}-{th}.png')
 
 # ---------- ini ----------
 S = []
@@ -129,30 +133,34 @@ sec('StyTxt', FontFace='#FontBody#', FontWeight='#W7#', FontSize=10, FontColor='
 # ---------- paper ----------
 H_ = '#PanelH#'
 sec('MeterBg', Meter='Shape', X=0, Y=0, DynamicVariables=1,
-    Shape=f'Rectangle 7,17,{W - 10},({H_}-20),6 | Fill Color #Accent#,#ShA# | StrokeWidth 0',
-    Shape2=f'Rectangle 6,15,{W - 10},({H_}-20),6 | Fill Color #Accent#,#ShA2# | StrokeWidth 0',
-    # sade: duz kose (Cut=0), ince cerceve; pastel: katlanan kose ve kagit bandi
-    Shape3='Path Body | Fill Color #Note# | Stroke Color #Line#,#FrameA# | StrokeWidth 1',
+    Shape=f'Rectangle 7,17,{W - 10},({H_}-20),6 | Fill Color #ShCol#,#ShA# | StrokeWidth 0',
+    Shape2=f'Rectangle 6,15,{W - 10},({H_}-20),6 | Fill Color #ShCol#,#ShA2# | StrokeWidth 0',
+    # pastel: katlanan kose ve kagit bandi (PathA); sade (Grafit): yuvarlak koseli kart (RectA) ve koyu baslik seridi (HeadA)
+    Shape3='Path Body | Fill Color #Note#,#PathA# | StrokeWidth 0',
     Body=f'4,12 | LineTo {W - 8},12 | LineTo {W - 8},({H_}-8-#Cut#) | LineTo ({W - 8}-#Cut#),({H_}-8) | LineTo 4,({H_}-8) | ClosePath 1',
-    Shape4='Path Fold | Fill Color #Fold#,#FoldA# | StrokeWidth 0',
+    Shape4=f'Rectangle 4.5,12.5,{W - 13},({H_}-21),10 | Fill Color #Note#,#RectA# | Stroke Color #Line#,#RectA# | StrokeWidth 1',
+    Shape5=f'Rectangle 5,13,{W - 14},45,9.5 | Fill Color #HeadBg#,#HeadA# | StrokeWidth 0',
+    Shape6=f'Rectangle 5,40,{W - 14},18 | Fill Color #HeadBg#,#HeadA# | StrokeWidth 0',
+    Shape7='Path Fold | Fill Color #Fold#,#FoldA# | StrokeWidth 0',
     Fold=f'{W - 8},({H_}-30) | LineTo {W - 30},({H_}-30) | LineTo {W - 30},({H_}-8) | ClosePath 1',
-    Shape5=f'Rectangle {W // 2 - 38},2,76,22 | Fill Color #Tape#,#TapeA# | StrokeWidth 0 | Rotate -4',
-    Shape6='Line 16,58,284,58 | Stroke Color #Line# | StrokeWidth 1.5 | StrokeDashes #Dash# | StrokeDashCap Round')
+    Shape8=f'Rectangle {W // 2 - 38},2,76,22 | Fill Color #Tape#,#TapeA# | StrokeWidth 0 | Rotate -4',
+    Shape9='Line 16,58,284,58 | Stroke Color #Line#,#PathA# | StrokeWidth 1.5 | StrokeDashes #Dash# | StrokeDashCap Round',
+    Shape10=f'Line 5,58.5,{W - 9},58.5 | Stroke Color #HeadLine#,#HeadA# | StrokeWidth 1')
 
 sec('MeterIcon', Meter='Image', ImageName='#@#Images\\not#ImgSfx#.png', X=14, Y=24, W=26, H=26, AntiAlias=1, DynamicVariables=1,
     Hidden='#IconHide#')
 sec('MeterTitle', Meter='String', MeterStyle='StyTxt', X='#TitleX#', Y=37, StringAlign='LeftCenter', FontFace='#FontHead#', StringStyle='#HeadStyle#',
-    FontWeight='#W7#', FontSize='#HeadSize#', FontColor='#HeadInk#', Text='#T_Title#')
-sec('MeterCount', Meter='String', MeterStyle='StyTxt', X='8R', Y=40, StringAlign='LeftCenter', FontSize=8.5, FontWeight='#W8#', FontColor='#Mute#',
-    Text='#CountTxt#')
+    FontWeight='#W7#', FontSize='#HeadSize#', FontColor='#HeadFg#', Text='#T_Title#')
+sec('MeterCount', Meter='String', MeterStyle='StyTxt', X='8R', Y=40, StringAlign='LeftCenter', FontSize=8.5, FontWeight='#W8#', FontColor='#HeadMute#',
+    FontFace='#FontMono#', StringCase='#Case#', Text='#CountTxt#')
 def btn(name, x, glyph, act_, tip, size=12):
-    shp = 'Rectangle 1,1,24,24,#BtnR# | Fill Color {f} | Stroke Color #Line# | StrokeWidth 1.5'
-    sec(name + 'Bg', Meter='Shape', X=x, Y=24, Shape=shp.replace('{f}', '#Soft#'),
-        MouseOverAction=f'[!SetOption {name}Bg Shape "{shp.replace("{f}", "#Fold#")}"][!UpdateMeter {name}Bg][!Redraw]',
-        MouseLeaveAction=f'[!SetOption {name}Bg Shape "{shp.replace("{f}", "#Soft#")}"][!UpdateMeter {name}Bg][!Redraw]',
+    shp = 'Rectangle 1,1,24,24,#BtnR# | Fill Color {f} | Stroke Color #BtnStroke# | StrokeWidth 1.5'
+    sec(name + 'Bg', Meter='Shape', X=x, Y=24, Shape=shp.replace('{f}', '#BtnFill#'),
+        MouseOverAction=f'[!SetOption {name}Bg Shape "{shp.replace("{f}", "#BtnHover#")}"][!UpdateMeter {name}Bg][!Redraw]',
+        MouseLeaveAction=f'[!SetOption {name}Bg Shape "{shp.replace("{f}", "#BtnFill#")}"][!UpdateMeter {name}Bg][!Redraw]',
         LeftMouseUpAction=act(act_), ToolTipText=tip, DynamicVariables=1)
     sec(name, Meter='String', MeterStyle='StyTxt', X=x + 13, Y=37, StringAlign='CenterCenter', FontSize=size,
-        FontWeight='#W9#', FontColor='#Accent#', Text=glyph, **({} if name == 'MeterCol' else {'FontFace': 'Segoe UI Symbol'}))
+        FontWeight='#W9#', FontColor='#BtnInk#', Text=glyph, **({} if name == 'MeterCol' else {'FontFace': 'Segoe UI Symbol'}))
 
 
 btn('MeterSty', W - 106, '#StyGlyph#', 'ToggleStyle()', '#T_StyTip#', 9)
@@ -189,7 +197,7 @@ for i in range(1, 6):
         Shape=f'Rectangle 2,2,12,12,#SwR# | Fill Color #Dot{i}# | Stroke Color #HeadInk#,#Sw{i}A# | StrokeWidth 1.5',
         Shape2='Rectangle 0,0,16,16 | Fill Color 0,0,0,1 | StrokeWidth 0',
         LeftMouseUpAction=act(f'SetTheme({i})'), ToolTipText=f'#T_C{i}#', DynamicVariables=1, Group='Body')
-sec('MeterClear', Meter='String', MeterStyle='StyTxt', X=186, Y='(#FootY#+8)', StringAlign='CenterCenter', FontSize=8.5,
+sec('MeterClear', Meter='String', MeterStyle='StyTxt', X=186, Y='(#FootY#+8)', StringAlign='CenterCenter', FontSize=8.5, FontFace='#FontMono#', StringCase='#Case#',
     FontWeight='#W8#', FontColor='#ClearCol#', Text='#ClearTxt#', SolidColor='0,0,0,1', LeftMouseUpAction=act('ClearDone()'),
     Group='Body')
 langShape = 'Rectangle 0,0,34,20,#LangR# | Fill Color {f} | Stroke Color #Line# | StrokeWidth 1.2'
@@ -197,7 +205,7 @@ sec('MeterLangBg', Meter='Shape', X=W - 50, Y='(#FootY#-2)', Shape=langShape.rep
     MouseOverAction=f'[!SetOption MeterLangBg Shape "{langShape.replace("{f}", "#Fold#")}"][!UpdateMeter MeterLangBg][!Redraw]',
     MouseLeaveAction=f'[!SetOption MeterLangBg Shape "{langShape.replace("{f}", "#Soft#")}"][!UpdateMeter MeterLangBg][!Redraw]',
     LeftMouseUpAction=act('ToggleLang()'), ToolTipText='#T_LangTip#', DynamicVariables=1, Group='Body')
-sec('MeterLang', Meter='String', MeterStyle='StyTxt', X=W - 33, Y='(#FootY#+8)', StringAlign='CenterCenter', FontSize=8,
+sec('MeterLang', Meter='String', MeterStyle='StyTxt', X=W - 33, Y='(#FootY#+8)', StringAlign='CenterCenter', FontSize=8, FontFace='#FontMono#',
     FontWeight='#W9#', FontColor='#Accent#', Text='#T_LangName#', Group='Body')
 
 ini = head + '\n' + '\n'.join(S)
