@@ -12,6 +12,15 @@
 | <img src="docs/onizleme.png" width="250" alt="Windows"> | <img src="mac-linux/onizleme-mac.png" width="250" alt="Mac"> | <img src="mac-linux/onizleme-linux.png" width="250" alt="Linux"> |
 | **[⬇️ YapiskanNot.rmskin](https://github.com/mehlikaceylinaydogan/yapiskan-not/raw/main/YapiskanNot.rmskin)** | **[Kurulum ↓](#-mace-kurulum)** | **[Kurulum ↓](#-linuxa-kurulum)** |
 
+## 🎨 Görünüm: Pastel ya da Sade, Açık ya da Koyu
+
+<img src="docs/gorunumler.png" alt="Pastel açık, Pastel koyu, Sade açık, Sade koyu">
+
+- **Pastel:** el yazısı başlık, yumuşak pastel renkler, süslü simgeler.
+- **Sade (Grafit):** antrasit başlık, düz çizgiler, tek bir canlı vurgu rengi (limon, turkuaz, nane, kehribar ya da mor).
+- İkisinin de **Açık** ve **Koyu** modu var: başlıktaki **✿** (tasarım) ve **☾ / ☀** (mod) düğmeleriyle değiştirirsin; Windows'ta da Mac/Linux'ta da aynı.
+- Notların ve diğer ayarların değişmez, yalnızca görünüm değişir.
+
 
 ---
 
