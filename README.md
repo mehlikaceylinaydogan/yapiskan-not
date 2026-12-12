@@ -3,7 +3,7 @@
 # 📝 Yapışkan Not
 
 **Masaüstünde duran, pastel renkli bir yapışkan not kâğıdı**
-*A pastel sticky note for your Windows desktop*
+*Windows, Mac ve Linux için · 🌍 Uygulamada dil seçeneği var: Türkçe ya da İngilizce (sağ alttaki TR düğmesi)*
 
 </div>
 
@@ -20,7 +20,6 @@
 - **Sade (Grafit):** antrasit başlık, düz çizgiler, tek bir canlı vurgu rengi (limon, turkuaz, nane, kehribar ya da mor).
 - İkisinin de **Açık** ve **Koyu** modu var: başlıktaki **✿** (tasarım) ve **☾ / ☀** (mod) düğmeleriyle değiştirirsin; Windows'ta da Mac/Linux'ta da aynı.
 - Notların ve diğer ayarların değişmez, yalnızca görünüm değişir.
-
 
 ---
 
@@ -71,10 +70,6 @@ Ayrıntılar: [mac-linux/README.md](mac-linux/README.md)
 ## 🔒 Notların nerede duruyor?
 
 Notların yalnızca senin bilgisayarında, Rainmeter'ın ayar klasöründe `YapiskanNot-notlar.txt` dosyasında durur (genelde `C:\Users\<sen>\AppData\Roaming\Rainmeter\`). Widget'ı güncellesen ya da yeniden kursan bile silinmez. Seçtiğin renk de hatırlanır.
-
-## 🌍 English
-
-A pastel sticky note for Windows (Rainmeter). Tap to write, press Enter to add, tap ♡ to tick, × twice to delete. Five colours, Turkish or English (the **TR** button). Notes stay on your computer.
 
 ## 📁 İçindekiler
 
