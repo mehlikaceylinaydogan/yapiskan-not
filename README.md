@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📝 Not Defteri
+# 📝 Not Kâğıdı
 
 **Masaüstünde duran, pastel renkli bir yapışkan not kâğıdı**
 *Windows, Mac ve Linux için · 🌍 Uygulamada dil seçeneği var: Türkçe ya da İngilizce (sağ alttaki TR düğmesi)*<br>
@@ -26,7 +26,7 @@
 
 ## 💭 Neden yaptık?
 
-Aklına gelen küçük işi bir yere yazmak için not uygulaması açmak bile fazla geliyor. Not Defteri masaüstünde duruyor: dokun, yaz, Enter. Masaüstü Defterleri ailesinden: Ders Defteri, Takvim Defteri ve Alışkanlık Defteri ile yan yana bir set gibi durur.
+Aklına gelen küçük işi bir yere yazmak için not uygulaması açmak bile fazla geliyor. Not Kâğıdı masaüstünde duruyor: dokun, yaz, Enter. Masaüstü Defterleri ailesinden: Ders Defteri, Takvim Defteri ve Alışkanlık Defteri ile yan yana bir set gibi durur.
 
 ## ✨ Neler yapıyor?
 
@@ -50,7 +50,7 @@ Kâğıda en fazla 12 not sığar; uzun notlar 3 satıra kadar kayar.
 
 ## 🍎 Mac'e kurulum
 
-Ek bir widget programı gerekmez; Not Defteri kendi küçük uygulamasıyla masaüstünde durur, Windows'taki gibi görünür ve ekranda aynı oranda yer kaplar.
+Ek bir widget programı gerekmez; Not Kâğıdı kendi küçük uygulamasıyla masaüstünde durur, Windows'taki gibi görünür ve ekranda aynı oranda yer kaplar.
 
 1. **[⬇️ YapiskanNot-Mac-Linux.zip](https://github.com/mehlikaceylinaydogan/yapiskan-not/releases/latest/download/YapiskanNot-Mac-Linux.zip)** dosyasını indir ve çift tıkla. Açılan klasörde **mac-linux** klasörü var.
 2. **Terminal**'i aç (Spotlight'ta ⌘ Boşluk, "Terminal" yaz).
@@ -64,7 +64,7 @@ Menü çubuğunda 📝 simgesi çıkar: oradan açıp küçültebilir, "Bilgisay
 1. **[⬇️ YapiskanNot-Mac-Linux.zip](https://github.com/mehlikaceylinaydogan/yapiskan-not/releases/latest/download/YapiskanNot-Mac-Linux.zip)** dosyasını indir ve aç (ya da depoyu `git clone` ile al).
 2. Klasörde terminal aç: `bash mac-linux/linux/kur.sh`
 
-Gerekli paketleri kendisi kurar (Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch, openSUSE). Bilgisayar açılınca kendiliğinden gelir, uygulamalar menüsünde **Not Defteri** olarak durur. Kaldırmak için: `bash mac-linux/linux/kaldir.sh`
+Gerekli paketleri kendisi kurar (Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch, openSUSE). Bilgisayar açılınca kendiliğinden gelir, uygulamalar menüsünde **Not Kâğıdı** olarak durur. Kaldırmak için: `bash mac-linux/linux/kaldir.sh`
 
 Ayrıntılar: [mac-linux/README.md](mac-linux/README.md)
 
@@ -81,7 +81,7 @@ Bu uygulama **Masaüstü Defterleri** ailesinden. Dördü aynı Pastel ve Sade t
 | 🎀 | [Ders Defteri](https://github.com/mehlikaceylinaydogan/ders-defteri) | Moodle ödevleri, teslim tarihleri ve ders notları |
 | 📅 | [Takvim Defteri](https://github.com/mehlikaceylinaydogan/takvim-defteri) | Google ya da Apple Takvim'e tek tıkla etkinlik ekleme |
 | ✅ | [Alışkanlık Defteri](https://github.com/mehlikaceylinaydogan/aliskanlik-defteri) | Alışkanlık takibi, seri ve 21 gün hedefi |
-| 📝 | **Not Defteri** (bu sayfa) | Masaüstünde duran pastel renkli yapışkan not kâğıdı |
+| 📝 | **Not Kâğıdı** (bu sayfa) | Masaüstünde duran pastel renkli yapışkan not kâğıdı |
 
 ## 📁 İçindekiler
 

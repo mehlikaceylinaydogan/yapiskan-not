@@ -1,9 +1,9 @@
 #!/bin/bash
-# Not Defteri - Mac kurulumu. Terminal'de:  bash mac-linux/mac/kur.sh
+# Not Kâğıdı - Mac kurulumu. Terminal'de:  bash mac-linux/mac/kur.sh
 # Uygulamayi bu Mac'te derler, ~/Applications'a koyar ve acar.
 set -e
 cd "$(dirname "$0")"
-UYG="$HOME/Applications/Not Defteri.app"
+UYG="$HOME/Applications/Not Kâğıdı.app"
 KIMLIK="io.github.mehlikaceylinaydogan.yapiskannot"
 
 if ! xcode-select -p >/dev/null 2>&1; then
@@ -26,8 +26,8 @@ cat > "$UYG/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleName</key><string>Not Defteri</string>
-  <key>CFBundleDisplayName</key><string>Not Defteri</string>
+  <key>CFBundleName</key><string>Not Kâğıdı</string>
+  <key>CFBundleDisplayName</key><string>Not Kâğıdı</string>
   <key>CFBundleIdentifier</key><string>$KIMLIK</string>
   <key>CFBundleExecutable</key><string>YapiskanNot</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -55,4 +55,4 @@ cat > "$AJAN" <<PLIST
 PLIST
 
 open "$UYG"
-echo "Tamam! Not Defteri sag ustte. Menu cubugundaki 📝 simgesinden acip kapatabilirsin."
+echo "Tamam! Not Kâğıdı sag ustte. Menu cubugundaki 📝 simgesinden acip kapatabilirsin."

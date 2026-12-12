@@ -1,8 +1,8 @@
-# 📝 Not Defteri: Mac ve Linux
+# 📝 Not Kâğıdı: Mac ve Linux
 
-Windows'taki Not Defteri'nin Mac ve Linux sürümü. Ek bir widget programı (Rainmeter, Übersicht, Conky) gerekmez: kendi küçük uygulaması olarak masaüstünde durur, görünüşü Windows'takiyle aynıdır ve ekranda aynı oranda yer kaplar.
+Windows'taki Not Kâğıdı'nın Mac ve Linux sürümü. Ek bir widget programı (Rainmeter, Übersicht, Conky) gerekmez: kendi küçük uygulaması olarak masaüstünde durur, görünüşü Windows'takiyle aynıdır ve ekranda aynı oranda yer kaplar.
 
-<img src="onizleme-mac.png" width="480" alt="Mac'te Not Defteri">
+<img src="onizleme-mac.png" width="480" alt="Mac'te Not Kâğıdı">
 
 - Masaüstünde pembe bir not kâğıdı. Yaz, **Enter**: not eklenir.
 - ♡'ye dokun: bitti, üstü çizilir. Yazıya dokun: düzenle. ×'e iki kez dokun: sil.
@@ -28,9 +28,9 @@ Kaldırmak için: `bash mac-linux/mac/kaldir.sh`
 1. Depoyu indir ve aç (ya da `git clone`).
 2. Klasörde terminal aç ve şunu yaz: `bash mac-linux/linux/kur.sh`
 
-Gerekli paketleri (GTK, WebKitGTK, bildirimler, emoji fontu) kendisi kurar; şifreni isteyebilir. Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch ve openSUSE'de çalışır. Bilgisayar açılınca kendiliğinden gelir, uygulamalar menüsünde **Not Defteri** olarak durur.
+Gerekli paketleri (GTK, WebKitGTK, bildirimler, emoji fontu) kendisi kurar; şifreni isteyebilir. Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch ve openSUSE'de çalışır. Bilgisayar açılınca kendiliğinden gelir, uygulamalar menüsünde **Not Kâğıdı** olarak durur.
 
-<img src="onizleme-linux.png" width="420" alt="Linux'ta Not Defteri">
+<img src="onizleme-linux.png" width="420" alt="Linux'ta Not Kâğıdı">
 
 Kaldırmak için: `bash mac-linux/linux/kaldir.sh`
 
