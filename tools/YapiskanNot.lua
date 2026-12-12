@@ -1,4 +1,4 @@
--- Yapiskan Not: masaustunde hizli not kagidi
+-- Not Kâğıdı: masaustunde hizli not kagidi
 -- Notlar kurulum klasorunun disinda (SETTINGSPATH) durur, guncelleme ya da yeniden kurulumda silinmez.
 local notes = {}
 local MAX = 12

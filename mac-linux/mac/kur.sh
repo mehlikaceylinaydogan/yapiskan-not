@@ -1,9 +1,9 @@
 #!/bin/bash
-# Yapışkan Not - Mac kurulumu. Terminal'de:  bash mac-linux/mac/kur.sh
+# Not Kâğıdı - Mac kurulumu. Terminal'de:  bash mac-linux/mac/kur.sh
 # Uygulamayi bu Mac'te derler, ~/Applications'a koyar ve acar.
 set -e
 cd "$(dirname "$0")"
-UYG="$HOME/Applications/Yapışkan Not.app"
+UYG="$HOME/Applications/Not Kâğıdı.app"
 KIMLIK="io.github.mehlikaceylinaydogan.yapiskannot"
 
 if ! xcode-select -p >/dev/null 2>&1; then
@@ -18,7 +18,7 @@ GECICI="$(mktemp -d)"
 swiftc -O -swift-version 5 Widget.swift -framework Cocoa -framework WebKit -o "$GECICI/YapiskanNot"
 
 pkill -x YapiskanNot 2>/dev/null || true
-rm -rf "$UYG"
+rm -rf "$UYG" "$HOME/Applications/Yapışkan Not.app"  # eski adiyla kurulduysa
 mkdir -p "$UYG/Contents/MacOS" "$UYG/Contents/Resources"
 cp "$GECICI/YapiskanNot" "$UYG/Contents/MacOS/"
 cp -R ../web "$UYG/Contents/Resources/web"
@@ -26,8 +26,8 @@ cat > "$UYG/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleName</key><string>Yapışkan Not</string>
-  <key>CFBundleDisplayName</key><string>Yapışkan Not</string>
+  <key>CFBundleName</key><string>Not Kâğıdı</string>
+  <key>CFBundleDisplayName</key><string>Not Kâğıdı</string>
   <key>CFBundleIdentifier</key><string>$KIMLIK</string>
   <key>CFBundleExecutable</key><string>YapiskanNot</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -55,4 +55,4 @@ cat > "$AJAN" <<PLIST
 PLIST
 
 open "$UYG"
-echo "Tamam! Yapışkan Not sag ustte. Menu cubugundaki 📝 simgesinden acip kapatabilirsin."
+echo "Tamam! Not Kâğıdı sag ustte. Menu cubugundaki 📝 simgesinden acip kapatabilirsin."
