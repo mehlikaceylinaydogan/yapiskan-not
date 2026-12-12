@@ -1,5 +1,5 @@
 import re
-# Yapiskan Not paletleri (tasarim x mod x renk): (stil, mod, ton) -> degiskenler. Hem web hem Rainmeter bundan uretilir.
+# Not Defteri paletleri (tasarim x mod x renk): (stil, mod, ton) -> degiskenler. Hem web hem Rainmeter bundan uretilir.
 KEYS=['Note','Tape','Line','Ink','HeadInk','Accent','Mute','Red','Soft','Fold']
 TONES=['pembe','sari','mavi','yesil','lila']
 P={}

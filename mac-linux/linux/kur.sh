@@ -1,5 +1,5 @@
 #!/bin/bash
-# Yapışkan Not - Linux kurulumu. Terminal'de:  bash mac-linux/linux/kur.sh
+# Not Defteri - Linux kurulumu. Terminal'de:  bash mac-linux/linux/kur.sh
 set -e
 cd "$(dirname "$0")"
 HEDEF="$HOME/.local/share/yapiskan-not"
@@ -32,7 +32,7 @@ cp -R ../web "$HEDEF/web"
 cat > "$UYGULAMALAR/yapiskan-not.desktop" <<DESK
 [Desktop Entry]
 Type=Application
-Name=Yapışkan Not
+Name=Not Defteri
 Comment=Masaustunde duran yapiskan not kagidi
 Exec=/usr/bin/python3 $HEDEF/yapiskan-not.py
 Icon=accessories-text-editor
@@ -41,4 +41,4 @@ StartupWMClass=yapiskan-not
 DESK
 cp "$UYGULAMALAR/yapiskan-not.desktop" "$OTO/"
 nohup /usr/bin/python3 "$HEDEF/yapiskan-not.py" >/dev/null 2>&1 &
-echo "Tamam! Yapışkan Not masaustunde. Bilgisayar acilinca kendiliginden gelir."
+echo "Tamam! Not Defteri masaustunde. Bilgisayar acilinca kendiliginden gelir."

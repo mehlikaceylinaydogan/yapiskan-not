@@ -1,4 +1,4 @@
-# Yapiskan Not: masaustu not kagidi widget'ini (Rainmeter skin) uretir ve .rmskin olarak paketler.
+# Not Defteri: masaustu not kagidi widget'ini (Rainmeter skin) uretir ve .rmskin olarak paketler.
 # Kullanim: python3 build.py   (DEST ile hedef klasor degistirilebilir)
 import os, shutil, zipfile, struct, io, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.environ.get('FONTS', '/mnt/project-files/masaustu-ortak/web/fonts')
-NAME = 'Yapışkan Not'
+NAME = 'Not Defteri'
 SK = 'YapiskanNot'
 out = '/tmp/yn/out'
 shutil.rmtree(out, ignore_errors=True)
