@@ -74,7 +74,7 @@ Notların yalnızca senin bilgisayarında, Rainmeter'ın ayar klasöründe `Yapi
 
 ## 🛠️ Sorun çıkarsa
 
-- **Widget bulanık görünüyorsa (ekran ölçeği %125, %150 gibiyse):** Windows Rainmeter'ı resim gibi büyütüyordur. `C:\Program Files\Rainmeter\Rainmeter.exe` dosyasına sağ tıkla → **Özellikler** → **Uyumluluk** → **Yüksek DPI ayarlarını değiştir** → **Yüksek DPI ölçekleme davranışını geçersiz kıl**'ı işaretle ve **Uygulama**'yı seç. Rainmeter'ı kapatıp yeniden aç: widget keskinleşir, biraz da küçülür.
+- **Widget bulanık görünüyorsa (ekran ölçeği %125, %150 gibiyse):** Windows Rainmeter'ı resim gibi büyütüyordur. `C:\Program Files\Rainmeter\Rainmeter.exe` dosyasına sağ tıkla → **Özellikler** → **Uyumluluk** → **Yüksek DPI ayarlarını değiştir** → **Yüksek DPI ölçekleme davranışını geçersiz kıl**'ı işaretle ve **Uygulama**'yı seç. Rainmeter'ı kapatıp yeniden aç: widget keskinleşir, biraz da küçülür. Eski boyutuna getirmek için alttaki %100 düğmesinden %125'i seç; widget o boyutta baştan çizilir, bulanıklaşmaz.
 
 ## 📚 Masaüstü Defterleri ailesi
 
