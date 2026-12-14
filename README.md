@@ -72,6 +72,10 @@ Ayrıntılar: [mac-linux/README.md](mac-linux/README.md)
 
 Notların yalnızca senin bilgisayarında, Rainmeter'ın ayar klasöründe `YapiskanNot-notlar.txt` dosyasında durur (genelde `C:\Users\<sen>\AppData\Roaming\Rainmeter\`). Widget'ı güncellesen ya da yeniden kursan bile silinmez. Seçtiğin renk de hatırlanır.
 
+## 🛠️ Sorun çıkarsa
+
+- **Widget bulanık görünüyorsa (ekran ölçeği %125, %150 gibiyse):** Windows Rainmeter'ı resim gibi büyütüyordur. `C:\Program Files\Rainmeter\Rainmeter.exe` dosyasına sağ tıkla → **Özellikler** → **Uyumluluk** → **Yüksek DPI ayarlarını değiştir** → **Yüksek DPI ölçekleme davranışını geçersiz kıl**'ı işaretle ve **Uygulama**'yı seç. Rainmeter'ı kapatıp yeniden aç: widget keskinleşir, biraz da küçülür.
+
 ## 📚 Masaüstü Defterleri ailesi
 
 Bu uygulama **Masaüstü Defterleri** ailesinden. Dördü aynı Pastel ve Sade tasarımı paylaşır, Windows, Mac ve Linux'ta çalışır ve masaüstünde yan yana bir set gibi durur.
