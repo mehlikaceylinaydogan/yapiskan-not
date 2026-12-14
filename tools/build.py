@@ -53,6 +53,7 @@ for lang, li in (('tr', 0), ('en', 1)):
     w16(f'{base}/{R}/Dil-{lang}.inc', '[Variables]\n' + ''.join(f'T_{k}={v[li]}\n' for k, v in STR.items()))
 
 w16(f'{base}/{R}/Variables.inc', '[Variables]\nLang=tr\nCollapsed=0\n'
+    '; boyut: 100, 125 ya da 150\nSize=\n'
     # ç/ğ/ş gibi harfli Windows kullanıcı adlarında Lua dosya açamazsa kayıtlar burada durur, güncellemede korunur
     + ''.join(f'KV_{SK}_{k}_txt=\n' for k in ('notlar', 'tema')))
 
