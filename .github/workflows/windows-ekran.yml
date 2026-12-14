@@ -33,6 +33,14 @@ jobs:
             $g.CopyFromScreen($b.Left, $b.Top, 0, 0, $bmp.Size)
             $bmp.Save("ekran\$ad.png"); $g.Dispose(); $bmp.Dispose()
           }
+          function FotoB($ad) {
+            Start-Sleep 6
+            $b = [Windows.Forms.SystemInformation]::VirtualScreen
+            $bmp = New-Object Drawing.Bitmap ([Math]::Min(720, $b.Width)), ([Math]::Min(1080, $b.Height))
+            $g = [Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Left, $b.Top, 0, 0, $bmp.Size)
+            $bmp.Save("ekran\$ad.png"); $g.Dispose(); $bmp.Dispose()
+          }
           $c = { param($f) & $rm '!CommandMeasure' 'MeasureScript' $f 'YapiskanNot' }
           & $c "ToggleDone(3)"; Foto '1-pastel-acik'
           & $c "ToggleMode()"; Foto '2-pastel-koyu'
@@ -40,6 +48,9 @@ jobs:
           & $c "ToggleMode()"; Foto '4-sade-acik'
           & $c "SetTheme(2)"; Foto '5-sade-acik-lacivert'
           & $c "ToggleStyle()"; Foto '6-pastel-sari'
+          # Boyut secenegi: %125 ve %150
+          & $c "CycleSize()"; Start-Sleep 4; FotoB '7-boyut-125'
+          & $c "CycleSize()"; Start-Sleep 4; FotoB '8-boyut-150'
           Get-ChildItem "$env:APPDATA\Rainmeter" -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName -Tail 40 }
       - name: Ekran goruntulerini depoya koy (docs/windows-test)
         if: always()

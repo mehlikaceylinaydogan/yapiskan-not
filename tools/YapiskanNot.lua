@@ -178,7 +178,12 @@ function Initialize()
   Draw()
 end
 
+local sizeChecked = false
 function Update()
+  if not sizeChecked then
+    sizeChecked = true
+    if SizeCheck() then return 0 end
+  end
   local now = os.time()
   local dirty = false
   if armed and now - armedAt > 5 then armed = nil; dirty = true end
@@ -228,7 +233,7 @@ function Draw()
       SKIN:Bang('!ShowMeterGroup', g)
       SKIN:Bang('!UpdateMeter', 'MeterT' .. i)
       local m = SKIN:GetMeter('MeterT' .. i)
-      local h = math.max(m and m:GetH() or 18, 18)
+      local h = math.max(m and m:GetH() / ZZ() or 18, 18)
       set('RY' .. i, y + 6)
       set('LY' .. i, y + h + 12)
       y = y + h + 12
@@ -254,6 +259,7 @@ function Draw()
     set('PanelH', y + 90)
   end
   for i, th in ipairs(THEMES) do set('Sw' .. i .. 'A', th == V('Theme') and '255' or '0') end
+  SizeLabels()
   set('StyGlyph', sade and '✿' or '▢')
   set('ModeGlyph', V('Mode') == 'koyu' and '☀' or '☾')
   SKIN:Bang('!UpdateMeter', '*')
@@ -262,9 +268,10 @@ end
 
 -- ---------- typing ----------
 local function openBox(x, y, w, def)
-  SKIN:Bang('!SetOption', 'MeasureInput', 'X', tostring(math.floor(x)))
-  SKIN:Bang('!SetOption', 'MeasureInput', 'Y', tostring(math.floor(y)))
-  SKIN:Bang('!SetOption', 'MeasureInput', 'W', tostring(math.floor(w)))
+  local z = ZZ()
+  SKIN:Bang('!SetOption', 'MeasureInput', 'X', tostring(math.floor(x * z + 0.5)))
+  SKIN:Bang('!SetOption', 'MeasureInput', 'Y', tostring(math.floor(y * z + 0.5)))
+  SKIN:Bang('!SetOption', 'MeasureInput', 'W', tostring(math.floor(w * z + 0.5)))
   SKIN:Bang('!SetOption', 'MeasureInput', 'DefaultValue', def)
   SKIN:Bang('!UpdateMeasure', 'MeasureInput')
   SKIN:Bang('!CommandMeasure', 'MeasureInput', 'ExecuteBatch 1')
@@ -343,4 +350,44 @@ function ToggleLang()
   local l = V('Lang') == 'en' and 'tr' or 'en'
   SKIN:Bang('!WriteKeyValue', 'Variables', 'Lang', l, V('@') .. 'Variables.inc')
   SKIN:Bang('!Refresh')
+end
+
+-- ---------- boyut (%100 / %125 / %150) ----------
+-- Her boyut ayri bir .ini dosyasi (Ad.ini, Ad-125.ini, Ad-150.ini): her sey o boyutta cizildigi icin bulanmaz.
+local function sizeKey()
+  local s = SKIN:GetVariable('Size') or ''
+  if s ~= '125' and s ~= '150' then s = '100' end
+  return s
+end
+local function sizeFile(s)
+  local base = (SKIN:GetVariable('CURRENTFILE') or ''):gsub('%-1[25]0%.ini$', ''):gsub('%.ini$', '')
+  return base .. (s == '100' and '' or '-' .. s) .. '.ini'
+end
+function SetSize(s, back)
+  if s ~= '100' and s ~= '125' and s ~= '150' then return end
+  SKIN:Bang('!WriteKeyValue', 'Variables', 'Size', s, SKIN:GetVariable('@') .. 'Variables.inc')
+  if s == (SKIN:GetVariable('MySize') or '100') then return end
+  if back then SKIN:Bang('!WriteKeyValue', 'Variables', 'StartView', back, SKIN:GetVariable('@') .. 'Variables.inc') end
+  SKIN:Bang('!ActivateConfig', SKIN:GetVariable('CURRENTCONFIG'), sizeFile(s))
+end
+-- guncellemeden sonra Rainmeter %100 dosyasini acar: kayitli boyuta geri don
+function SizeCheck()
+  if sizeKey() ~= (SKIN:GetVariable('MySize') or '100') then
+    SKIN:Bang('!ActivateConfig', SKIN:GetVariable('CURRENTCONFIG'), sizeFile(sizeKey()))
+    return true
+  end
+  return false
+end
+function SizeLabels()
+  local k = sizeKey()
+  for _, s in ipairs({'100', '125', '150'}) do
+    SKIN:Bang('!SetVariable', 'Sz' .. s, (k == s and '\226\156\147 ' or '') .. '%' .. s)
+  end
+  SKIN:Bang('!SetVariable', 'SzNow', '%' .. k)
+end
+-- Lua'nin dogrudan piksel verdigi yerler icin olcek
+function ZZ() return tonumber(SKIN:GetVariable('Z')) or 1 end
+function CycleSize()
+  local nxt = {['100'] = '125', ['125'] = '150', ['150'] = '100'}
+  SetSize(nxt[sizeKey()])
 end

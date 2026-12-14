@@ -36,7 +36,8 @@ STR = {
     'DoneTip': ('Bitti / bitmedi', 'Done / not done'),
     'EditTip': ('Düzenlemek için dokun. Yazıyı silip Enter: not kalkar.', 'Tap to edit. Clear the text and press Enter to remove it.'),
     'Clear': ('Bitenleri temizle', 'Clear done'),
-    'ClearArm': ('Emin misin? Bir daha dokun', 'Sure? Tap again'),
+    'ClearArm': ('Emin misin? Dokun', 'Sure? Tap again'),
+    'SizeTip': ('Boyut: %100 / %125 / %150', 'Size: 100% / 125% / 150%'),
     'Collapse': ('Küçült', 'Hide'),
     'Expand': ('Aç', 'Open'),
     'LangName': ('TR', 'EN'),
@@ -68,7 +69,7 @@ def rgb(s): return tuple(int(x) for x in s.split(','))
 
 
 # ---------- tiny post-it icon for the header ----------
-def icon(theme):
+def icon(theme, size=26):
     p = PAL[theme]
     S = 8
     W = H = 30 * S
@@ -85,15 +86,20 @@ def icon(theme):
     ImageDraw.Draw(tape).rectangle((9 * S, 1 * S, 21 * S, 8 * S), fill=rgb(p['Tape']) + (225,))
     im.alpha_composite(tape.rotate(-6, center=(15 * S, 4 * S), resample=Image.BICUBIC))
     # tam ekran boyutu (26x26): Rainmeter kucultmesin, simge keskin kalsin
-    return im.resize((26, 26), Image.LANCZOS)
+    return im.resize((size, size), Image.LANCZOS)
 
 
-for th in THEMES:
-    sfx = '' if th == 'pembe' else '-' + th
-    icon(th).save(f'{base}/{R}/Images/not{sfx}.png')
-    # sade (Grafit) baslik rozeti
-    for md in ('acik', 'koyu'):
-        rozet('not', tema.FILL[th], 26).save(f'{base}/{R}/Images/not-sade-{md}-{th}.png')
+# her boyut (%100 / %125 / %150) icin resimler kendi klasorunde, tam o boyutta cizilir (bkz. boyut.py)
+import boyut
+for key, z in boyut.SIZES:
+    d = f'{base}/{R}/Images' + ('' if key == '100' else key)
+    os.makedirs(d, exist_ok=True)
+    for th in THEMES:
+        sfx = '' if th == 'pembe' else '-' + th
+        icon(th, boyut.rpx(26, z)).save(f'{d}/not{sfx}.png')
+        # sade (Grafit) baslik rozeti
+        for md in ('acik', 'koyu'):
+            rozet('not', tema.FILL[th], boyut.rpx(26, z)).save(f'{d}/not-sade-{md}-{th}.png')
 
 # ---------- ini ----------
 S = []
@@ -111,7 +117,7 @@ W = 300
 var = dict(Sk=SK, Lang='tr', Collapsed='0')
 var.update({'@Include': '#@#Variables.inc', '@Include2': '#@#Tema.inc', '@Include3': '#@#Dil-#Lang#.inc',
             'PanelH': 300, 'AddY': 200, 'FootY': 240, 'CountTxt': '', 'CollapseTxt': '–', 'CollapseTip': '',
-            'AddTxt': '', 'AddCol': '160,113,134', 'ClearTxt': '', 'ClearCol': '185,85,127', 'NewText': '', 'StyGlyph': '▢', 'ModeGlyph': '☾'})
+            'AddTxt': '', 'AddCol': '160,113,134', 'ClearTxt': '', 'ClearCol': '185,85,127', 'NewText': '', 'StyGlyph': '▢', 'ModeGlyph': '☾', 'SzNow': '%100'})
 for i in range(1, MAX + 1):
     var.update({f'N{i}': '', f'H{i}': '♡', f'HC{i}': '160,113,134', f'TC{i}': '90,42,62', f'IS{i}': 'Weight | 700',
                 f'DX{i}': '×', f'DC{i}': '160,113,134', f'RY{i}': 0, f'LY{i}': 0, f'BF{i}': '0,0,0,0', f'BS{i}': '0,0,0,0'})
@@ -198,9 +204,17 @@ for i in range(1, 6):
         Shape=f'Rectangle 2,2,12,12,#SwR# | Fill Color #Dot{i}# | Stroke Color #HeadInk#,#Sw{i}A# | StrokeWidth 1.5',
         Shape2='Rectangle 0,0,16,16 | Fill Color 0,0,0,1 | StrokeWidth 0',
         LeftMouseUpAction=act(f'SetTheme({i})'), ToolTipText=f'#T_C{i}#', DynamicVariables=1, Group='Body')
-sec('MeterClear', Meter='String', MeterStyle='StyTxt', X=186, Y='(#FootY#+8)', StringAlign='CenterCenter', FontSize=8.5, FontFace='#FontMono#', StringCase='#Case#',
+sec('MeterClear', Meter='String', MeterStyle='StyTxt', X=162, Y='(#FootY#+8)', StringAlign='CenterCenter', FontSize=8, FontFace='#FontMono#', StringCase='#Case#',
     FontWeight='#W8#', FontColor='#ClearCol#', Text='#ClearTxt#', SolidColor='0,0,0,1', LeftMouseUpAction=act('ClearDone()'),
     Group='Body')
+# boyut: dokundukca %100 > %125 > %150
+szShape = 'Rectangle 0,0,38,20,#LangR# | Fill Color {f} | Stroke Color #Line# | StrokeWidth 1.2'
+sec('MeterSzBg', Meter='Shape', X=W - 94, Y='(#FootY#-2)', Shape=szShape.replace('{f}', '#Soft#'),
+    MouseOverAction=f'[!SetOption MeterSzBg Shape "{szShape.replace("{f}", "#Fold#")}"][!UpdateMeter MeterSzBg][!Redraw]',
+    MouseLeaveAction=f'[!SetOption MeterSzBg Shape "{szShape.replace("{f}", "#Soft#")}"][!UpdateMeter MeterSzBg][!Redraw]',
+    LeftMouseUpAction=act('CycleSize()'), ToolTipText='#T_SizeTip#', DynamicVariables=1, Group='Body')
+sec('MeterSz', Meter='String', MeterStyle='StyTxt', X=W - 75, Y='(#FootY#+8)', StringAlign='CenterCenter', FontSize=7.5, FontFace='#FontMono#',
+    FontWeight='#W9#', FontColor='#Accent#', Text='#SzNow#', Group='Body')
 langShape = 'Rectangle 0,0,34,20,#LangR# | Fill Color {f} | Stroke Color #Line# | StrokeWidth 1.2'
 sec('MeterLangBg', Meter='Shape', X=W - 50, Y='(#FootY#-2)', Shape=langShape.replace('{f}', '#Soft#'),
     MouseOverAction=f'[!SetOption MeterLangBg Shape "{langShape.replace("{f}", "#Fold#")}"][!UpdateMeter MeterLangBg][!Redraw]',
@@ -210,7 +224,8 @@ sec('MeterLang', Meter='String', MeterStyle='StyTxt', X=W - 33, Y='(#FootY#+8)',
     FontWeight='#W9#', FontColor='#Accent#', Text='#T_LangName#', Group='Body')
 
 ini = head + '\n' + '\n'.join(S)
-w16(f'{base}/{SK}.ini', ini)
+for sfx, txt_ in boyut.variants(ini, crlf=False).items():
+    w16(f'{base}/{SK}{sfx}.ini', txt_)
 
 # ---------- package ----------
 dest = os.environ.get('DEST', '/tmp/yn')
