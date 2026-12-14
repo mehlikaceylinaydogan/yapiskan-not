@@ -84,7 +84,8 @@ def icon(theme):
     tape = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(tape).rectangle((9 * S, 1 * S, 21 * S, 8 * S), fill=rgb(p['Tape']) + (225,))
     im.alpha_composite(tape.rotate(-6, center=(15 * S, 4 * S), resample=Image.BICUBIC))
-    return im.resize((30, 30), Image.LANCZOS)
+    # tam ekran boyutu (26x26): Rainmeter kucultmesin, simge keskin kalsin
+    return im.resize((26, 26), Image.LANCZOS)
 
 
 for th in THEMES:
