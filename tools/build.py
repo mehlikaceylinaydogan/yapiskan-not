@@ -131,7 +131,7 @@ head = ('[Rainmeter]\nUpdate=1000\nAccurateText=1\nDynamicWindowSize=1\n\n'
         '[Variables]\n' + ''.join(f'{k}={v}\n' for k, v in var.items()))
 
 sec('MeasureScript', Measure='Script', ScriptFile='#@#YapiskanNot.lua')
-sec('MeasureInput', Measure='Plugin', Plugin='InputText', X=16, Y=200, W=268, H=24, FontFace='#FontBody#', FontSize=10,
+sec('MeasureInput', Measure='Plugin', Plugin='InputText', X=28, Y=203, W=244, H=22, FontFace='#FontBody#', FontSize=10,
     FontColor='#Ink#', SolidColor='#Soft#', FocusDismiss=1, DynamicVariables=1, DefaultValue='',
     Command1='[!SetVariable NewText """$UserInput$"""]' + act('Commit()'))
 # note: FocusDismiss must stay 1. While an InputText box is open the whole skin stops reacting.

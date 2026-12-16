@@ -281,7 +281,7 @@ function StartNew()
   armed = nil
   if #notes >= MAX then status = L('Full'); statusAt = os.time(); Draw(); return end
   editIdx = 0
-  openBox(16, tonumber(V('AddY')) + 3, 268, '')
+  openBox(28, tonumber(V('AddY')) + 3, 244, '')
 end
 
 function StartEdit(i)
